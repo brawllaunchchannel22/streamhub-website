@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamHub – Deutsche Mediatheken App</title>
+    <meta name="description" content="StreamHub – Alle deutschen öffentlich-rechtlichen Mediatheken in einer modernen, werbefreien App. Kostenlos für Linux und Android.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HAMBURGER SIDEBAR BACKDROP -->
+<div class="hb-backdrop" id="hbBackdrop"></div>
+
+<!-- HAMBURGER SIDEBAR -->
+<aside class="hb-sidebar" id="hbSidebar">
+    <div class="hb-top">
+        <div class="hb-logo"><i class="fas fa-tv"></i> Stream<strong>Hub</strong></div>
+        <button class="hb-close" id="hbClose"><i class="fas fa-times"></i></button>
+    </div>
+    <nav class="hb-nav">
+        <div class="hb-section-label">Navigation</div>
+        <a href="index.html" class="hb-item hb-item-active">
+            <div class="hb-item-icon"><i class="fas fa-home"></i></div>
+            <div class="hb-item-text">
+                <span>Start</span>
+                <small>Startseite &amp; App-Vorschau</small>
+            </div>
+        </a>
+        <a href="features.html" class="hb-item">
+            <div class="hb-item-icon"><i class="fas fa-th-large"></i></div>
+            <div class="hb-item-text">
+                <span>Features</span>
+                <small>Alle Funktionen mit Preview</small>
+            </div>
+        </a>
+        <a href="#sender" class="hb-item hb-close-on-click">
+            <div class="hb-item-icon"><i class="fas fa-tv"></i></div>
+            <div class="hb-item-text">
+                <span>Sender</span>
+                <small>18+ Mediatheken &amp; Sender</small>
+            </div>
+        </a>
+        <a href="#download" class="hb-item hb-close-on-click">
+            <div class="hb-item-icon"><i class="fas fa-download"></i></div>
+            <div class="hb-item-text">
+                <span>Download</span>
+                <small>DEB · Snap · Flatpak · APK</small>
+            </div>
+        </a>
+        <div class="hb-divider"></div>
+        <div class="hb-section-label">Extern</div>
+        <a href="https://github.com/brawllaunchchannel22/streamhub" target="_blank" class="hb-item">
+            <div class="hb-item-icon"><i class="fab fa-github"></i></div>
+            <div class="hb-item-text">
+                <span>GitHub</span>
+                <small>Quellcode &amp; Issues</small>
+            </div>
+        </a>
+        <a href="https://github.com/brawllaunchchannel22/streamhub/releases" target="_blank" class="hb-item">
+            <div class="hb-item-icon"><i class="fas fa-tag"></i></div>
+            <div class="hb-item-text">
+                <span>Releases</span>
+                <small>Alle Versionen &amp; Changelogs</small>
+            </div>
+        </a>
+        <a href="https://gitlab.com/fdroid/rfp/-/work_items/4241" target="_blank" class="hb-item">
+            <div class="hb-item-icon"><i class="fas fa-store"></i></div>
+            <div class="hb-item-text">
+                <span>F-Droid RFP</span>
+                <small>Aufnahme-Antrag #4241</small>
+            </div>
+        </a>
+    </nav>
+    <div class="hb-footer">
+        <span><i class="fas fa-code-branch"></i> MIT Lizenz</span>
+        <span><i class="fas fa-shield-alt"></i> Kein Tracking</span>
+    </div>
+</aside>
+
+<!-- NAV -->
+<header class="nav">
+    <div class="nav-inner">
+        <div class="nav-left-group">
+            <button class="nav-burger" id="navBurger" aria-label="Menü">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="index.html" class="nav-logo">
+                <i class="fas fa-tv"></i>
+                <span>Stream<strong>Hub</strong></span>
+            </a>
+        </div>
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html" class="nav-link-active">Start</a>
+            <a href="features.html">Features</a>
+            <a href="#sender">Sender</a>
+            <a href="#download">Download</a>
+            <a href="https://github.com/brawllaunchchannel22/streamhub" target="_blank" class="nav-gh">
+                <i class="fab fa-github"></i> GitHub
+            </a>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-grid">
+        <!-- Left: Text -->
+        <div class="hero-copy">
+            <div class="hero-tag">
+                <span class="tag-dot"></span>
+                Open Source · Kostenlos · Werbefrei
+            </div>
+            <h1>
+                Alle deutschen<br>
+                Mediatheken.<br>
+                <span class="h1-accent">Ein Ort.</span>
+            </h1>
+            <p>
+                StreamHub aggregiert ARD, ZDF, Arte, 3Sat, WDR, SWR und alle weiteren öffentlich-rechtlichen Sender in einer datenschutzfreundlichen App ohne Tracking und ohne Registrierung.
+            </p>
+            <div class="hero-btns">
+                <!-- Smart download button — filled by JS device detection -->
+                <a href="#download" class="btn-hero-primary" id="smartDlBtn">
+                    <i class="fas fa-download"></i> Herunterladen
+                </a>
+                <a href="https://github.com/brawllaunchchannel22/streamhub" target="_blank" class="btn-hero-ghost">
+                    <i class="fab fa-github"></i> Quellcode
+                </a>
+            </div>
+            <div class="smart-dl-hint" id="smartDlHint"></div>
+            <div class="hero-meta">
+                <span><i class="fas fa-shield-alt"></i> Kein Tracking</span>
+                <span><i class="fas fa-user-slash"></i> Kein Account</span>
+                <span><i class="fas fa-code-branch"></i> MIT Lizenz</span>
+            </div>
+        </div>
+
+        <!-- Right: App Mockup -->
+        <div class="hero-mockup" id="preview">
+            <div class="mockup-shell">
+                <!-- Window chrome -->
+                <div class="mockup-bar">
+                    <div class="mockup-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <span class="mockup-url">StreamHub v3.0.3</span>
+                </div>
+
+                <!-- Real StreamHub navbar -->
+                <div class="mockup-nav">
+                    <div class="mockup-nav-l">
+                        <span class="m-logo"><i class="fas fa-tv"></i> Stream<strong>Hub</strong></span>
+                        <div class="m-cats">
+                            <span class="m-cat is-active">Start</span>
+                            <span class="m-cat">Live TV</span>
+                            <span class="m-cat"><i class="far fa-clock"></i> Später</span>
+                            <span class="m-cat">Dokus</span>
+                            <span class="m-cat">Krimi</span>
+                            <span class="m-cat">Filme</span>
+                        </div>
+                    </div>
+                    <div class="mockup-nav-r">
+                        <div class="m-search">
+                            <i class="fas fa-search"></i>
+                            <span>Suche nach Sendungen...</span>
+                        </div>
+                        <div class="m-iconbtn"><i class="fas fa-sliders-h"></i></div>
+                    </div>
+                </div>
+
+                <!-- Content area -->
+                <div class="mockup-body">
+                    <!-- Section 1: Empfehlungen -->
+                    <div class="m-sec-header">
+                        <span><i class="fas fa-fire m-fire"></i> Für dich empfohlen</span>
+                        <span class="m-count">60 Ergebnisse</span>
+                    </div>
+                    <div class="m-cards">
+                        <div class="m-card">
+                            <div class="m-thumb m-arte">
+                                <span class="m-badge" style="background:#ff4500">ARTE</span>
+                                <span class="m-dur">52 Min</span>
+                                <div class="m-play"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="m-info">
+                                <div class="m-ch" style="color:#ff7043"><i class="fas fa-circle" style="font-size:0.45rem"></i> ARTE.DE</div>
+                                <div class="m-title">360° Reportage – Japans Bogenschützen zu Pferde</div>
+                                <div class="m-meta">vor 1 Woche · 52 Min</div>
+                            </div>
+                        </div>
+                        <div class="m-card">
+                            <div class="m-thumb m-br">
+                                <span class="m-badge" style="background:#0066cc">BR</span>
+                                <span class="m-dur">28 Min</span>
+                                <div class="m-play"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="m-info">
+                                <div class="m-ch" style="color:#42a5f5"><i class="fas fa-circle" style="font-size:0.45rem"></i> BR</div>
+                                <div class="m-title">Abifahrt – Wenn Schüler die Reiseleitung übernehmen</div>
+                                <div class="m-meta">vor 2 Tagen · 28 Min</div>
+                            </div>
+                        </div>
+                        <div class="m-card">
+                            <div class="m-thumb m-swr">
+                                <span class="m-badge" style="background:#cc0000">SWR</span>
+                                <span class="m-dur">43 Min</span>
+                                <div class="m-play"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="m-info">
+                                <div class="m-ch" style="color:#ef5350"><i class="fas fa-circle" style="font-size:0.45rem"></i> SWR</div>
+                                <div class="m-title">Mit dem Zug durchs Erzgebirge im Winter</div>
+                                <div class="m-meta">vor 2 Tagen · 43 Min</div>
+                            </div>
+                        </div>
+                        <div class="m-card">
+                            <div class="m-thumb m-zdf">
+                                <span class="m-badge" style="background:#e2001a">ZDF</span>
+                                <span class="m-live-badge">● LIVE</span>
+                                <div class="m-play"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="m-info">
+                                <div class="m-ch" style="color:#ef9a9a"><i class="fas fa-circle" style="font-size:0.45rem;color:#ef4444"></i> ZDF</div>
+                                <div class="m-title">heute journal – Nachrichten aus aller Welt</div>
+                                <div class="m-meta">LIVE · gerade jetzt</div>
+                            </div>
+                        </div>
+                        <div class="m-card">
+                            <div class="m-thumb m-ard">
+                                <span class="m-badge" style="background:#004f9e">ARD</span>
+                                <span class="m-dur">90 Min</span>
+                                <div class="m-play"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="m-info">
+                                <div class="m-ch" style="color:#64b5f6"><i class="fas fa-circle" style="font-size:0.45rem"></i> ARD</div>
+                                <div class="m-title">Tatort: Borowski und das Haus der Geister</div>
+                                <div class="m-meta">vor 5 Tagen · 90 Min</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Live TV -->
+                    <div class="m-sec-header" style="margin-top:0.9rem">
+                        <span><i class="fas fa-circle m-live-dot"></i> Live TV</span>
+                        <span class="m-count">18 Sender</span>
+                    </div>
+                    <div class="m-live-chips">
+                        <div class="m-chip m-chip-active"><i class="fas fa-tv"></i> ARD <span class="chip-live">●</span></div>
+                        <div class="m-chip"><i class="fas fa-tv"></i> ZDF</div>
+                        <div class="m-chip"><i class="fas fa-tv"></i> Arte</div>
+                        <div class="m-chip"><i class="fas fa-tv"></i> 3Sat</div>
+                        <div class="m-chip"><i class="fas fa-tv"></i> WDR</div>
+                        <div class="m-chip"><i class="fas fa-tv"></i> SWR</div>
+                        <div class="m-chip"><i class="fas fa-tv"></i> BR</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Glow under mockup -->
+            <div class="mockup-glow"></div>
+        </div>
+    </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+    <div class="stats-inner">
+        <div class="stat-item">
+            <span class="stat-num">18+</span>
+            <span class="stat-label">Sender & Mediatheken</span>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat-item">
+            <span class="stat-num">4</span>
+            <span class="stat-label">Plattformen</span>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat-item">
+            <span class="stat-num">MIT</span>
+            <span class="stat-label">Open Source Lizenz</span>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat-item">
+            <span class="stat-num">0</span>
+            <span class="stat-label">Tracking / Werbung</span>
+        </div>
+    </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features" class="section features-sec">
+    <div class="section-inner">
+        <div class="sec-label">Warum StreamHub?</div>
+        <h2>Einfach. Schnell. Offen.</h2>
+        <div class="feat-grid">
+            <div class="feat-card">
+                <div class="feat-icon"><i class="fas fa-bolt"></i></div>
+                <h3>Sofort losschauen</h3>
+                <p>Keine Registrierung, kein Login, keine Verifikation. App starten, Sender wählen, schauen – das war's.</p>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon"><i class="fas fa-layer-group"></i></div>
+                <h3>Alles aggregiert</h3>
+                <p>ARD, ZDF, Arte, 3Sat, WDR, SWR, BR und alle regionalen Mediatheken an einem Ort statt auf 10 verschiedenen Webseiten.</p>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon"><i class="fas fa-user-shield"></i></div>
+                <h3>Datenschutz by Design</h3>
+                <p>Kein Tracking, keine Analytics, keine Cloud. StreamHub läuft komplett lokal auf deinem Gerät.</p>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon"><i class="fas fa-search"></i></div>
+                <h3>Senderübergreifende Suche</h3>
+                <p>Suche einmal und finde Inhalte von allen Sendern gleichzeitig. Nach Thema, Titel, Genre oder Datum.</p>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon"><i class="fas fa-satellite-dish"></i></div>
+                <h3>Live TV & Mediathek</h3>
+                <p>Schaue laufende Sendungen live oder stöbere durch das komplette Mediatheken-Archiv aller Sender.</p>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon"><i class="fas fa-code-branch"></i></div>
+                <h3>Open Source (MIT)</h3>
+                <p>Transparenter Quellcode auf GitHub. Fork es, baue es, verbessere es – die Community ist willkommen.</p>
+            </div>
+        </div>
+        <div style="text-align:center;margin-top:2.5rem">
+            <a href="features.html" class="btn-features-more">
+                <i class="fas fa-th-large"></i> Alle Features mit App-Vorschau ansehen
+                <i class="fas fa-arrow-right" style="font-size:.8rem"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- SENDER -->
+<section id="sender" class="section sender-sec">
+    <div class="section-inner">
+        <div class="sec-label">Unterstützte Sender</div>
+        <h2>18+ Mediatheken, ein Interface</h2>
+        <div class="sender-chips">
+            <span class="s-chip s-chip-ard">ARD Mediathek</span>
+            <span class="s-chip s-chip-zdf">ZDFmediathek</span>
+            <span class="s-chip s-chip-arte">Arte</span>
+            <span class="s-chip s-chip-3sat">3Sat</span>
+            <span class="s-chip">WDR</span>
+            <span class="s-chip">SWR</span>
+            <span class="s-chip">BR</span>
+            <span class="s-chip">MDR</span>
+            <span class="s-chip">NDR</span>
+            <span class="s-chip">RBB</span>
+            <span class="s-chip">HR</span>
+            <span class="s-chip">SR</span>
+            <span class="s-chip">KiKa</span>
+            <span class="s-chip">Phoenix</span>
+            <span class="s-chip">tagesschau24</span>
+            <span class="s-chip">ZDFneo</span>
+            <span class="s-chip">One</span>
+            <span class="s-chip">ZDFinfo</span>
+        </div>
+    </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section id="download" class="section download-sec">
+    <div class="section-inner">
+        <div class="sec-label">Download</div>
+        <h2>Wähle deine Plattform</h2>
+        <p class="dl-sub">Kostenlos, open source, keine Registrierung.</p>
+
+        <div class="dl-grid">
+
+            <!-- DEB -->
+            <div class="dl-card dl-card-main">
+                <div class="dl-card-top">
+                    <div class="dl-platform-icon dl-ubuntu">
+                        <i class="fab fa-ubuntu"></i>
+                    </div>
+                    <div>
+                        <h3>Linux <span class="dl-format">.deb</span></h3>
+                        <div class="dl-compat">Ubuntu · Linux Mint · Debian · Pop!_OS</div>
+                    </div>
+                </div>
+                <p>Debian-Paket – Doppelklick startet den Software-Manager. Oder per Terminal:</p>
+                <div class="dl-code">sudo dpkg -i streamhub_3.0.3_amd64.deb</div>
+                <a href="https://github.com/brawllaunchchannel22/streamhub/releases/download/3.0.4/streamhub_3.0.3_amd64.deb" id="linkDeb" target="_blank" class="dl-btn dl-btn-deb">
+                    <i class="fas fa-download"></i>
+                    <div>
+                        <span>Herunterladen</span>
+                        <small>streamhub_3.0.3_amd64.deb · 91 MB</small>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Snap -->
+            <div class="dl-card">
+                <div class="dl-card-top">
+                    <div class="dl-platform-icon dl-snap">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <div>
+                        <h3>Linux <span class="dl-format">.snap</span></h3>
+                        <div class="dl-compat">Arch · Manjaro · Fedora · openSUSE</div>
+                    </div>
+                </div>
+                <p>Snap-Paket mit automatischen Updates. Läuft auf fast jeder Linux-Distribution:</p>
+                <div class="dl-code">sudo snap install --dangerous streamhub_3.0.3_amd64.snap</div>
+                <a href="https://github.com/brawllaunchchannel22/streamhub/releases/download/3.0.4/streamhub_3.0.3_amd64.snap" id="linkSnap" target="_blank" class="dl-btn dl-btn-snap">
+                    <i class="fas fa-download"></i>
+                    <div>
+                        <span>Herunterladen</span>
+                        <small>streamhub_3.0.3_amd64.snap · 122 MB</small>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Android APK -->
+            <div class="dl-card">
+                <div class="dl-card-top">
+                    <div class="dl-platform-icon dl-android">
+                        <i class="fab fa-android"></i>
+                    </div>
+                    <div>
+                        <h3>Android <span class="dl-format">.apk</span></h3>
+                        <div class="dl-compat">Smartphone · Tablet · Android TV · FireTV</div>
+                    </div>
+                </div>
+                <p>APK direkt installieren. Vorher in Einstellungen → Apps → "Unbekannte Quellen" aktivieren.</p>
+                <div class="dl-code">StreamHub-debug.apk</div>
+                <a href="https://github.com/brawllaunchchannel22/streamhub/releases/download/3.0.4/StreamHub-debug.apk" id="linkApk" target="_blank" class="dl-btn dl-btn-apk">
+                    <i class="fab fa-android"></i>
+                    <div>
+                        <span>Herunterladen</span>
+                        <small>StreamHub-debug.apk · APK</small>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Flatpak -->
+            <div class="dl-card">
+                <div class="dl-card-top">
+                    <div class="dl-platform-icon dl-flatpak">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <div>
+                        <h3>Linux <span class="dl-format">.flatpak</span></h3>
+                        <div class="dl-compat">GNOME Software · KDE Discover</div>
+                    </div>
+                </div>
+                <p>Flatpak-Paket – sandboxed und auf allen Distros mit Flatpak-Support lauffähig:</p>
+                <div class="dl-code">flatpak install StreamHub-3.0.3-x86_64.flatpak</div>
+                <a href="https://github.com/brawllaunchchannel22/streamhub/releases/download/3.0.4/StreamHub-3.0.3-x86_64.flatpak" id="linkFlatpak" target="_blank" class="dl-btn dl-btn-flatpak">
+                    <i class="fas fa-download"></i>
+                    <div>
+                        <span>Herunterladen</span>
+                        <small>StreamHub-3.0.3-x86_64.flatpak · 94 MB</small>
+                    </div>
+                </a>
+            </div>
+
+            <!-- F-Droid bald -->
+            <div class="dl-card dl-card-soon">
+                <div class="dl-card-top">
+                    <div class="dl-platform-icon dl-fdroid">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <div>
+                        <h3>F-Droid <span class="dl-soon-tag">Bald</span></h3>
+                        <div class="dl-compat">Freier Open-Source App Store</div>
+                    </div>
+                </div>
+                <p>StreamHub wurde für F-Droid eingereicht. Die Prüfung läuft aktuell.</p>
+                <a href="https://gitlab.com/fdroid/rfp/-/work_items/4241" target="_blank" class="dl-btn dl-btn-fdroid">
+                    <i class="fas fa-external-link-alt"></i>
+                    <div>
+                        <span>Status auf GitLab ansehen</span>
+                        <small>RFP #4241 · In Bearbeitung</small>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+
+        <div class="dl-github-link">
+            <a href="https://github.com/brawllaunchchannel22/streamhub/releases" target="_blank">
+                <i class="fab fa-github"></i> Alle Versionen & Release Notes auf GitHub ansehen
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-logo">
+            <i class="fas fa-tv"></i> Stream<strong>Hub</strong>
+        </div>
+        <p>Open Source unter MIT Lizenz · Kein Tracking · Keine Werbung</p>
+        <div class="footer-links">
+            <a href="https://github.com/brawllaunchchannel22/streamhub" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            <a href="features.html">Features</a>
+            <a href="https://github.com/brawllaunchchannel22/streamhub/releases" target="_blank">Releases</a>
+            <a href="https://gitlab.com/fdroid/rfp/-/work_items/4241" target="_blank">F-Droid RFP</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+// ── Hamburger Sidebar ──────────────────────────────────
+const sidebar   = document.getElementById('hbSidebar');
+const backdrop  = document.getElementById('hbBackdrop');
+const openBtn   = document.getElementById('navBurger');
+const closeBtn  = document.getElementById('hbClose');
+
+function openSidebar()  { sidebar.classList.add('hb-open'); backdrop.classList.add('hb-open'); document.body.style.overflow='hidden'; }
+function closeSidebar() { sidebar.classList.remove('hb-open'); backdrop.classList.remove('hb-open'); document.body.style.overflow=''; }
+
+openBtn.addEventListener('click', openSidebar);
+closeBtn.addEventListener('click', closeSidebar);
+backdrop.addEventListener('click', closeSidebar);
+document.querySelectorAll('.hb-close-on-click').forEach(a => a.addEventListener('click', closeSidebar));
+
+// Close sidebar on Escape
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSidebar(); });
+
+// ── Fetch Latest Release Assets dynamically from GitHub API ──
+(async function fetchLatestRelease() {
+    try {
+        const res = await fetch('https://api.github.com/repos/brawllaunchchannel22/streamhub/releases/latest');
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data.assets || !data.assets.length) return;
+
+        let debUrl, snapUrl, flatpakUrl, apkUrl;
+
+        data.assets.forEach(asset => {
+            const name = asset.name.toLowerCase();
+            if (name.endsWith('.deb')) debUrl = asset.browser_download_url;
+            else if (name.endsWith('.snap')) snapUrl = asset.browser_download_url;
+            else if (name.endsWith('.flatpak')) flatpakUrl = asset.browser_download_url;
+            else if (name.endsWith('.apk')) apkUrl = asset.browser_download_url;
+        });
+
+        if (debUrl) document.getElementById('linkDeb').href = debUrl;
+        if (snapUrl) document.getElementById('linkSnap').href = snapUrl;
+        if (flatpakUrl) document.getElementById('linkFlatpak').href = flatpakUrl;
+        if (apkUrl) document.getElementById('linkApk').href = apkUrl;
+
+        // Update smart button with dynamic asset URL
+        const ua = (navigator.userAgent || '').toLowerCase();
+        const plat = (navigator.platform || '').toLowerCase();
+        const btn = document.getElementById('smartDlBtn');
+        const hint = document.getElementById('smartDlHint');
+
+        if (/android/.test(ua) && apkUrl) {
+            btn.href = apkUrl;
+            btn.innerHTML = '<i class="fab fa-android"></i> APK herunterladen';
+            hint.innerHTML = '<i class="fas fa-info-circle"></i> Android erkannt – direkter APK-Download';
+        } else if ((/linux/.test(plat) || (/linux/.test(ua) && !/android/.test(ua))) && debUrl) {
+            btn.href = debUrl;
+            btn.innerHTML = '<i class="fab fa-ubuntu"></i> .deb herunterladen';
+            hint.innerHTML = `<i class="fas fa-info-circle"></i> Linux erkannt &ndash; <strong>.deb</strong> f&uuml;r Ubuntu/Mint/Debian. Auch verf&uuml;gbar: ${flatpakUrl ? `<a href="${flatpakUrl}" target="_blank">.flatpak</a>` : ''} &middot; ${snapUrl ? `<a href="${snapUrl}" target="_blank">.snap</a>` : ''}`;
+        }
+    } catch (e) {
+        console.warn('Could not fetch latest release:', e);
+    }
+})();
+</script>
+
+</body>
+</html>

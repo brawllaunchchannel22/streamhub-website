@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features – StreamHub App</title>
+    <meta name="description" content="Alle Features von StreamHub im Überblick – Live TV, Mediathek, Suche, Playlists, Filter und mehr.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="features.css">
+</head>
+<body>
+
+<!-- HAMBURGER SIDEBAR BACKDROP -->
+<div class="hb-backdrop" id="hbBackdrop"></div>
+
+<!-- HAMBURGER SIDEBAR -->
+<aside class="hb-sidebar" id="hbSidebar">
+    <div class="hb-top">
+        <div class="hb-logo"><i class="fas fa-tv"></i> Stream<strong>Hub</strong></div>
+        <button class="hb-close" id="hbClose"><i class="fas fa-times"></i></button>
+    </div>
+    <nav class="hb-nav">
+        <div class="hb-section-label">Navigation</div>
+        <a href="index.html" class="hb-item">
+            <div class="hb-item-icon"><i class="fas fa-home"></i></div>
+            <div class="hb-item-text">
+                <span>Start</span>
+                <small>Startseite &amp; App-Vorschau</small>
+            </div>
+        </a>
+        <a href="features.html" class="hb-item hb-item-active">
+            <div class="hb-item-icon"><i class="fas fa-th-large"></i></div>
+            <div class="hb-item-text">
+                <span>Features</span>
+                <small>Alle Funktionen mit Preview</small>
+            </div>
+        </a>
+        <a href="index.html#sender" class="hb-item">
+            <div class="hb-item-icon"><i class="fas fa-tv"></i></div>
+            <div class="hb-item-text">
+                <span>Sender</span>
+                <small>18+ Mediatheken &amp; Sender</small>
+            </div>
+        </a>
+        <a href="index.html#download" class="hb-item">
+            <div class="hb-item-icon"><i class="fas fa-download"></i></div>
+            <div class="hb-item-text">
+                <span>Download</span>
+                <small>DEB &middot; Snap &middot; Flatpak &middot; APK</small>
+            </div>
+        </a>
+        <div class="hb-divider"></div>
+        <div class="hb-section-label">Extern</div>
+        <a href="https://github.com/brawllaunchchannel22/streamhub" target="_blank" class="hb-item">
+            <div class="hb-item-icon"><i class="fab fa-github"></i></div>
+            <div class="hb-item-text">
+                <span>GitHub</span>
+                <small>Quellcode &amp; Issues</small>
+            </div>
+        </a>
+        <a href="https://github.com/brawllaunchchannel22/streamhub/releases" target="_blank" class="hb-item">
+            <div class="hb-item-icon"><i class="fas fa-tag"></i></div>
+            <div class="hb-item-text">
+                <span>Releases</span>
+                <small>Alle Versionen &amp; Changelogs</small>
+            </div>
+        </a>
+        <a href="https://gitlab.com/fdroid/rfp/-/work_items/4241" target="_blank" class="hb-item">
+            <div class="hb-item-icon"><i class="fas fa-store"></i></div>
+            <div class="hb-item-text">
+                <span>F-Droid RFP</span>
+                <small>Aufnahme-Antrag #4241</small>
+            </div>
+        </a>
+    </nav>
+    <div class="hb-footer">
+        <span><i class="fas fa-code-branch"></i> MIT Lizenz</span>
+        <span><i class="fas fa-shield-alt"></i> Kein Tracking</span>
+    </div>
+</aside>
+
+<!-- NAV -->
+<header class="nav">
+    <div class="nav-inner">
+        <div class="nav-left-group">
+            <button class="nav-burger" id="navBurger" aria-label="Menü">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="index.html" class="nav-logo">
+                <i class="fas fa-tv"></i>
+                <span>Stream<strong>Hub</strong></span>
+            </a>
+        </div>
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html">Start</a>
+            <a href="features.html" class="nav-link-active">Features</a>
+            <a href="index.html#sender">Sender</a>
+            <a href="index.html#download">Download</a>
+            <a href="https://github.com/brawllaunchchannel22/streamhub" target="_blank" class="nav-gh">
+                <i class="fab fa-github"></i> GitHub
+            </a>
+        </nav>
+    </div>
+</header>
+
+<!-- FEATURES HERO -->
+<section class="feat-hero">
+    <div class="feat-hero-inner">
+        <div class="sec-label">Alle Features</div>
+        <h1>Was StreamHub kann.</h1>
+        <p>Von Live-TV bis zur senderübergreifenden Suche – StreamHub vereint alle wichtigen Funktionen in einem schnellen, übersichtlichen Interface.</p>
+    </div>
+</section>
+
+<!-- FEATURE 1: START / EMPFEHLUNG -->
+<section class="feat-block">
+    <div class="feat-block-inner feat-block-left">
+        <div class="feat-block-text">
+            <div class="feat-num">01</div>
+            <h2>Startseite mit personalisierten Empfehlungen</h2>
+            <p>Beim Start siehst du sofort aktuelle Inhalte aus allen Mediatheken – sortiert nach Aktualität, Beliebtheit oder Sender. Kein Scrollen durch 10 verschiedene Webseiten mehr.</p>
+            <ul class="feat-list">
+                <li><i class="fas fa-check"></i> Alle Sender aggregiert</li>
+                <li><i class="fas fa-check"></i> Aktuelle Inhalte sofort sichtbar</li>
+                <li><i class="fas fa-check"></i> Filterbar nach Sender, Genre, Dauer</li>
+                <li><i class="fas fa-check"></i> Zuletzt angesehen ganz oben</li>
+            </ul>
+        </div>
+        <div class="feat-block-preview">
+            <!-- Rendered App Preview: Home Screen -->
+            <div class="preview-shell">
+                <div class="preview-bar">
+                    <div class="preview-dots"><span></span><span></span><span></span></div>
+                    <span class="preview-title">Start</span>
+                </div>
+                <div class="preview-app-nav">
+                    <span class="pan-logo"><i class="fas fa-tv"></i> Stream<strong>Hub</strong></span>
+                    <div class="pan-cats">
+                        <span class="pan-cat pan-active">Start</span>
+                        <span class="pan-cat">Live TV</span>
+                        <span class="pan-cat">Später</span>
+                        <span class="pan-cat">Dokus</span>
+                    </div>
+                    <div class="pan-search"><i class="fas fa-search"></i> Suche...</div>
+                </div>
+                <div class="preview-body">
+                    <div class="pre-sec-hd"><span><i class="fas fa-fire" style="color:#6366f1"></i> Für dich empfohlen</span><span class="pre-count">60</span></div>
+                    <div class="pre-grid pre-grid-5">
+                        <div class="pre-card"><div class="pre-thumb" style="background:linear-gradient(145deg,#0d1b2a,#2a3f5f)"><span class="pre-badge" style="background:#ff4500">ARTE</span><span class="pre-dur">52m</span></div><div class="pre-ttl">360° Reportage – Japans Bogenschützen</div></div>
+                        <div class="pre-card"><div class="pre-thumb" style="background:linear-gradient(145deg,#001232,#1565c0)"><span class="pre-badge" style="background:#0066cc">BR</span><span class="pre-dur">28m</span></div><div class="pre-ttl">Abifahrt – Wenn Schüler die Reise...</div></div>
+                        <div class="pre-card"><div class="pre-thumb" style="background:linear-gradient(145deg,#3b0000,#b71c1c)"><span class="pre-badge" style="background:#cc0000">SWR</span><span class="pre-dur">43m</span></div><div class="pre-ttl">Mit dem Zug durchs Erzgebirge</div></div>
+                        <div class="pre-card"><div class="pre-thumb" style="background:linear-gradient(145deg,#1a0000,#b71c1c)"><span class="pre-badge" style="background:#e2001a">ZDF</span><span class="pre-live">● LIVE</span></div><div class="pre-ttl">heute journal – Nachrichten aus...</div></div>
+                        <div class="pre-card"><div class="pre-thumb" style="background:linear-gradient(145deg,#001a4d,#1976d2)"><span class="pre-badge" style="background:#004f9e">ARD</span><span class="pre-dur">90m</span></div><div class="pre-ttl">Tatort: Borowski und das Haus</div></div>
+                    </div>
+                    <div class="pre-sec-hd" style="margin-top:.7rem"><span><i class="fas fa-layer-group" style="color:#6366f1"></i> Dokumentationen</span><span class="pre-count">24</span></div>
+                    <div class="pre-grid pre-grid-5">
+                        <div class="pre-card"><div class="pre-thumb" style="background:linear-gradient(145deg,#0f2027,#203a43)"><span class="pre-badge" style="background:#5c35d4">3SAT</span><span class="pre-dur">44m</span></div><div class="pre-ttl">Terra X: Die geheimen Welten...</div></div>
+                        <div class="pre-card"><div class="pre-thumb" style="background:linear-gradient(145deg,#1a0030,#4a1080)"><span class="pre-badge" style="background:#ff4500">ARTE</span><span class="pre-dur">52m</span></div><div class="pre-ttl">Stadt der Zukunft – Utopien...</div></div>
+                        <div class="pre-card"><div class="pre-thumb" style="background:linear-gradient(145deg,#001a0d,#004d1a)"><span class="pre-badge" style="background:#006600">NDR</span><span class="pre-dur">29m</span></div><div class="pre-ttl">Küste Natur: Wattenmeer...</div></div>
+                        <div class="pre-card pre-card-fade"></div>
+                        <div class="pre-card pre-card-fade"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURE 2: LIVE TV -->
+<section class="feat-block feat-block-dark">
+    <div class="feat-block-inner feat-block-right">
+        <div class="feat-block-preview">
+            <!-- Live TV Preview -->
+            <div class="preview-shell">
+                <div class="preview-bar">
+                    <div class="preview-dots"><span></span><span></span><span></span></div>
+                    <span class="preview-title">Live TV</span>
+                </div>
+                <div class="preview-app-nav">
+                    <span class="pan-logo"><i class="fas fa-tv"></i> Stream<strong>Hub</strong></span>
+                    <div class="pan-cats">
+                        <span class="pan-cat">Start</span>
+                        <span class="pan-cat pan-active">Live TV</span>
+                        <span class="pan-cat">Später</span>
+                    </div>
+                </div>
+                <div class="preview-body">
+                    <div class="pre-sec-hd"><span><i class="fas fa-circle" style="color:#ef4444;font-size:.5rem"></i> Live TV – Jetzt im Stream</span><span class="pre-count">18 Sender</span></div>
+                    <div class="pre-live-grid">
+                        <div class="pre-live-card pre-live-active">
+                            <div class="pre-live-screen" style="background:linear-gradient(145deg,#001a4d,#1976d2)">
+                                <div class="pre-live-overlay">
+                                    <span class="pre-live-badge">● LIVE</span>
+                                    <i class="fas fa-play pre-live-play"></i>
+                                </div>
+                            </div>
+                            <div class="pre-live-info">
+                                <div class="pre-live-ch"><span class="pre-ch-dot" style="background:#004f9e">ARD</span></div>
+                                <div class="pre-live-prog">Tagesschau 20 Uhr</div>
+                                <div class="pre-live-meta">gerade live · noch 12 Min</div>
+                            </div>
+                        </div>
+                        <div class="pre-live-card">
+                            <div class="pre-live-screen" style="background:linear-gradient(145deg,#1a0000,#b71c1c)">
+                                <div class="pre-live-overlay"><i class="fas fa-play pre-live-play"></i></div>
+                            </div>
+                            <div class="pre-live-info">
+                                <div class="pre-live-ch"><span class="pre-ch-dot" style="background:#e2001a">ZDF</span></div>
+                                <div class="pre-live-prog">heute journal</div>
+                                <div class="pre-live-meta">22:15 – 22:45 Uhr</div>
+                            </div>
+                        </div>
+                        <div class="pre-live-card">
+                            <div class="pre-live-screen" style="background:linear-gradient(145deg,#0d1b2a,#2a3f5f)">
+                                <div class="pre-live-overlay"><i class="fas fa-play pre-live-play"></i></div>
+                            </div>
+                            <div class="pre-live-info">
+                                <div class="pre-live-ch"><span class="pre-ch-dot" style="background:#ff4500">ARTE</span></div>
+                                <div class="pre-live-prog">ARTE Journal</div>
+                                <div class="pre-live-meta">22:30 – 23:00 Uhr</div>
+                            </div>
+                        </div>
+                        <div class="pre-live-card">
+                            <div class="pre-live-screen" style="background:linear-gradient(145deg,#001232,#1565c0)">
+                                <div class="pre-live-overlay"><i class="fas fa-play pre-live-play"></i></div>
+                            </div>
+                            <div class="pre-live-info">
+                                <div class="pre-live-ch"><span class="pre-ch-dot" style="background:#0066cc">BR</span></div>
+                                <div class="pre-live-prog">BR24</div>
+                                <div class="pre-live-meta">24h Nachrichtenkanal</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="feat-block-text">
+            <div class="feat-num">02</div>
+            <h2>Live TV – alle Sender direkt im Stream</h2>
+            <p>Schalte direkt auf das laufende Programm aller öffentlich-rechtlichen Sender. Kein DVB-T Empfänger, keine Antenne nötig – einfach Internet und StreamHub.</p>
+            <ul class="feat-list">
+                <li><i class="fas fa-check"></i> 18+ Live-Sender in HD</li>
+                <li><i class="fas fa-check"></i> Programmvorschau anzeigen</li>
+                <li><i class="fas fa-check"></i> Nahtlos zwischen Sendern wechseln</li>
+                <li><i class="fas fa-check"></i> Auch auf Android TV & FireTV</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURE 3: SUCHE & FILTER -->
+<section class="feat-block">
+    <div class="feat-block-inner feat-block-left">
+        <div class="feat-block-text">
+            <div class="feat-num">03</div>
+            <h2>Senderübergreifende Suche & Filter</h2>
+            <p>Suche einmal und finde Inhalte aus allen 18+ Mediatheken gleichzeitig. Filtere nach Sender, Genre, Dauer, Datum oder Sprache – ohne Umwege.</p>
+            <ul class="feat-list">
+                <li><i class="fas fa-check"></i> Suche über alle Sender</li>
+                <li><i class="fas fa-check"></i> Filter: Sender, Genre, Dauer</li>
+                <li><i class="fas fa-check"></i> Suchverlauf gespeichert</li>
+                <li><i class="fas fa-check"></i> Echtzeit-Vorschläge</li>
+            </ul>
+        </div>
+        <div class="feat-block-preview">
+            <!-- Search Preview -->
+            <div class="preview-shell">
+                <div class="preview-bar">
+                    <div class="preview-dots"><span></span><span></span><span></span></div>
+                    <span class="preview-title">Suche</span>
+                </div>
+                <div class="preview-app-nav">
+                    <span class="pan-logo"><i class="fas fa-tv"></i> Stream<strong>Hub</strong></span>
+                    <div class="pan-search pan-search-active"><i class="fas fa-search"></i> Tatort<span class="pan-cursor">|</span></div>
+                    <div class="pan-filter-btn"><i class="fas fa-sliders-h"></i></div>
+                </div>
+                <div class="preview-body">
+                    <!-- Filter panel peek -->
+                    <div class="pre-filter-bar">
+                        <span class="pre-filter-chip pre-filter-active">Alle Sender</span>
+                        <span class="pre-filter-chip">ARD</span>
+                        <span class="pre-filter-chip">ZDF</span>
+                        <span class="pre-filter-chip">Krimi</span>
+                        <span class="pre-filter-chip">90+ Min</span>
+                    </div>
+                    <div class="pre-sec-hd"><span>Ergebnisse für "Tatort"</span><span class="pre-count">38</span></div>
+                    <div class="pre-grid pre-grid-5">
+                        <div class="pre-card"><div class="pre-thumb" style="background:linear-gradient(145deg,#001a4d,#1976d2)"><span class="pre-badge" style="background:#004f9e">ARD</span><span class="pre-dur">90m</span></div><div class="pre-ttl">Tatort: Borowski & die Angst...</div></div>
+                        <div class="pre-card"><div class="pre-thumb" style="background:linear-gradient(145deg,#1a0000,#b71c1c)"><span class="pre-badge" style="background:#e2001a">ZDF</span><span class="pre-dur">88m</span></div><div class="pre-ttl">Tatort: Stiller Schmerz</div></div>
+                        <div class="pre-card"><div class="pre-thumb" style="background:linear-gradient(145deg,#001232,#1565c0)"><span class="pre-badge" style="background:#0066cc">BR</span><span class="pre-dur">91m</span></div><div class="pre-ttl">Tatort: Die Fledermaus</div></div>
+                        <div class="pre-card"><div class="pre-thumb" style="background:linear-gradient(145deg,#3b0000,#b71c1c)"><span class="pre-badge" style="background:#cc0000">SWR</span><span class="pre-dur">89m</span></div><div class="pre-ttl">Tatort: Spieglein, Spieglein</div></div>
+                        <div class="pre-card"><div class="pre-thumb" style="background:linear-gradient(145deg,#001a0d,#004d1a)"><span class="pre-badge" style="background:#006600">NDR</span><span class="pre-dur">90m</span></div><div class="pre-ttl">Tatort: Öland</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURE 4: PLAYLISTS & SPÄTER -->
+<section class="feat-block feat-block-dark">
+    <div class="feat-block-inner feat-block-right">
+        <div class="feat-block-preview">
+            <div class="preview-shell">
+                <div class="preview-bar">
+                    <div class="preview-dots"><span></span><span></span><span></span></div>
+                    <span class="preview-title">Playlists & Später ansehen</span>
+                </div>
+                <div class="preview-app-nav">
+                    <span class="pan-logo"><i class="fas fa-tv"></i> Stream<strong>Hub</strong></span>
+                    <div class="pan-cats">
+                        <span class="pan-cat">Start</span>
+                        <span class="pan-cat pan-active"><i class="far fa-clock"></i> Später</span>
+                        <span class="pan-cat">Playlists</span>
+                    </div>
+                </div>
+                <div class="preview-body">
+                    <div class="pre-sec-hd"><span><i class="far fa-clock" style="color:#6366f1"></i> Für später gespeichert</span><span class="pre-count">7</span></div>
+                    <div class="pre-watchlater-list">
+                        <div class="pre-wl-item">
+                            <div class="pre-wl-thumb" style="background:linear-gradient(145deg,#0d1b2a,#2a3f5f)"><span class="pre-badge" style="background:#ff4500">ARTE</span></div>
+                            <div class="pre-wl-info">
+                                <div class="pre-wl-title">Die Jahreszeiten im Morvan-Gebirge</div>
+                                <div class="pre-wl-meta">ARTE · 82 Min · gespeichert vor 2 Tagen</div>
+                                <div class="pre-wl-prog"><div class="pre-prog-bar"><div class="pre-prog-fill" style="width:35%"></div></div><span>35% gesehen</span></div>
+                            </div>
+                            <i class="fas fa-play pre-wl-play"></i>
+                        </div>
+                        <div class="pre-wl-item">
+                            <div class="pre-wl-thumb" style="background:linear-gradient(145deg,#001232,#1565c0)"><span class="pre-badge" style="background:#0066cc">BR</span></div>
+                            <div class="pre-wl-info">
+                                <div class="pre-wl-title">Abenteuer Erde: Amazonas</div>
+                                <div class="pre-wl-meta">BR · 44 Min · gespeichert vor 5 Tagen</div>
+                                <div class="pre-wl-prog"><div class="pre-prog-bar"><div class="pre-prog-fill" style="width:0%"></div></div><span>Neu</span></div>
+                            </div>
+                            <i class="fas fa-play pre-wl-play"></i>
+                        </div>
+                        <div class="pre-wl-item">
+                            <div class="pre-wl-thumb" style="background:linear-gradient(145deg,#3b0000,#b71c1c)"><span class="pre-badge" style="background:#cc0000">SWR</span></div>
+                            <div class="pre-wl-info">
+                                <div class="pre-wl-title">Tatort: Spieglein Spieglein</div>
+                                <div class="pre-wl-meta">SWR · 89 Min · gespeichert heute</div>
+                                <div class="pre-wl-prog"><div class="pre-prog-bar"><div class="pre-prog-fill" style="width:70%"></div></div><span>70% gesehen</span></div>
+                            </div>
+                            <i class="fas fa-play pre-wl-play"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="feat-block-text">
+            <div class="feat-num">04</div>
+            <h2>Playlists & Später ansehen</h2>
+            <p>Speichere Sendungen lokal für später. Der Fortschritt wird gespeichert, damit du genau dort weiterschaust, wo du aufgehört hast – ohne Account.</p>
+            <ul class="feat-list">
+                <li><i class="fas fa-check"></i> Lokale Speicherung ohne Account</li>
+                <li><i class="fas fa-check"></i> Fortschritt wird gespeichert</li>
+                <li><i class="fas fa-check"></i> Eigene Playlists erstellen</li>
+                <li><i class="fas fa-check"></i> Senderübergreifend sammelbar</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- DOWNLOAD CTA -->
+<section class="feat-cta">
+    <div class="feat-cta-inner">
+        <h2>Bereit loszulegen?</h2>
+        <p>StreamHub kostenlos herunterladen – für Linux und Android.</p>
+        <a href="index.html#download" class="btn-hero-primary">
+            <i class="fas fa-download"></i> Zur Download-Seite
+        </a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-logo">
+            <i class="fas fa-tv"></i> Stream<strong>Hub</strong>
+        </div>
+        <p>Open Source unter MIT Lizenz · Kein Tracking · Keine Werbung</p>
+        <div class="footer-links">
+            <a href="https://github.com/brawllaunchchannel22/streamhub" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            <a href="index.html#download">Download</a>
+            <a href="https://gitlab.com/fdroid/rfp/-/work_items/4241" target="_blank">F-Droid</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+// ── Hamburger Sidebar ──────────────────────────────────
+const sidebar  = document.getElementById('hbSidebar');
+const backdrop = document.getElementById('hbBackdrop');
+const openBtn  = document.getElementById('navBurger');
+const closeBtn = document.getElementById('hbClose');
+function openSidebar()  { sidebar.classList.add('hb-open'); backdrop.classList.add('hb-open'); document.body.style.overflow='hidden'; }
+function closeSidebar() { sidebar.classList.remove('hb-open'); backdrop.classList.remove('hb-open'); document.body.style.overflow=''; }
+openBtn.addEventListener('click', openSidebar);
+closeBtn.addEventListener('click', closeSidebar);
+backdrop.addEventListener('click', closeSidebar);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSidebar(); });
+</script>
+</body>
+</html>
