@@ -1,0 +1,5 @@
+# sitemap.xml for StreamHub Website
+User-agent: *
+Allow: /
+
+Sitemap: https://brawllaunchchannel22.github.io/streamhub-website/sitemap.xml
