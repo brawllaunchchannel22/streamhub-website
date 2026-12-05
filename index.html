@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3.1.3">
 </head>
 <body>
 
@@ -43,7 +43,7 @@
             </div>
         </a>
         <a href="#highlights" class="hb-item hb-close-on-click">
-            <div class="hb-item-icon"><i class="fas fa-sparkles"></i></div>
+            <div class="hb-item-icon"><i class="fas fa-wand-magic-sparkles"></i></div>
             <div class="hb-item-text">
                 <span data-i18n="nav_whatsnew">Neu in v3.1.0</span>
                 <small data-i18n="nav_whatsnew_sub">Wrapped 2026 · Zoom · 5 Sprachen</small>
@@ -135,7 +135,7 @@
                 <i class="fab fa-github"></i> GitHub
             </a>
             <button class="lang-toggle-btn" id="siteLangBtn" type="button" title="Switch language">
-                <i class="fas fa-language"></i> <span id="siteLangCode">DE</span>
+                <i class="fas fa-globe"></i> <span id="siteLangCode">DE</span>
             </button>
         </nav>
     </div>
@@ -173,7 +173,7 @@
             <div class="hero-meta">
                 <span><i class="fas fa-shield-alt"></i> <span data-i18n="meta_notracking">Kein Tracking</span></span>
                 <span><i class="fas fa-user-slash"></i> <span data-i18n="meta_noaccount">Kein Account</span></span>
-                <span><i class="fas fa-language"></i> DE · EN · FR · ES · IT</span>
+                <span><i class="fas fa-globe"></i> DE · EN · FR · ES · IT</span>
                 <span><i class="fas fa-code-branch"></i> MIT Lizenz</span>
             </div>
 
@@ -298,7 +298,7 @@
             <!-- Bento 1: Interactive Wrapped 2026 Live Story Widget -->
             <div class="bento-card bento-wrapped reveal-on-scroll">
                 <div>
-                    <span class="bento-tag"><i class="fas fa-sparkles"></i> StreamHub Wrapped 2026</span>
+                    <span class="bento-tag"><i class="fas fa-wand-magic-sparkles"></i> StreamHub Wrapped 2026</span>
                     <h3 style="margin-top:.7rem" data-i18n="w_card_h3">Dein Streaming-Jahr als Holografische Story</h3>
                     <p style="margin-top:.35rem" data-i18n="w_card_p">Mit 118-BPM Synth-Soundtrack, Beat-Equalizer, Top-Sendern, Themen-Ranking, Streak-Statistik, Streamer-Persönlichkeit &amp; direktem PNG-Poster-Export für Handy &amp; Desktop.</p>
                 </div>
@@ -318,7 +318,7 @@
                     <div class="wrapped-slide-body">
                         <div class="wrapped-kicker" id="wSlideKicker">JAHRESRÜCKBLICK 2026</div>
                         <div class="wrapped-hero-stat" id="wSlideTitle">42 Std. 18 Min gestreamt</div>
-                        <div class="wrapped-sub" id="wSlideSub">68 Sendungen across 9 Sender · 12 Tage Streak</div>
+                        <div class="wrapped-sub" id="wSlideSub">68 Sendungen auf 9 Sendern · 12 Tage Streak</div>
                     </div>
                     <div class="wrapped-eq" id="wrappedEq" aria-hidden="true">
                         <span></span><span></span><span></span><span></span><span></span>
@@ -367,11 +367,11 @@
                     <p style="margin-top:.35rem" data-i18n="i_card_p">Wechsle die gesamte Oberfläche sofort zwischen Deutsch, Englisch, Französisch, Spanisch und Italienisch — auf Android inklusive Material You Farben &amp; XRecorder-Audio.</p>
                 </div>
                 <div class="pill-cluster">
-                    <span class="spec-pill"><i class="fas fa-language"></i> Deutsch</span>
-                    <span class="spec-pill"><i class="fas fa-language"></i> English</span>
-                    <span class="spec-pill"><i class="fas fa-language"></i> Français</span>
-                    <span class="spec-pill"><i class="fas fa-language"></i> Español</span>
-                    <span class="spec-pill"><i class="fas fa-language"></i> Italiano</span>
+                    <span class="spec-pill"><i class="fas fa-check-circle"></i> Deutsch</span>
+                    <span class="spec-pill"><i class="fas fa-check-circle"></i> English</span>
+                    <span class="spec-pill"><i class="fas fa-check-circle"></i> Français</span>
+                    <span class="spec-pill"><i class="fas fa-check-circle"></i> Español</span>
+                    <span class="spec-pill"><i class="fas fa-check-circle"></i> Italiano</span>
                     <span class="spec-pill"><i class="fas fa-mobile-alt"></i> Material You</span>
                 </div>
             </div>
@@ -724,7 +724,7 @@ const WRAPPED_SLIDES = [
         bg: 'linear-gradient(135deg, #312e81 0%, #7e22ce 50%, #db2777 100%)',
         kicker_de: 'JAHRESRÜCKBLICK 2026', kicker_en: 'YEAR IN REVIEW 2026',
         title_de: '42 Std. 18 Min gestreamt', title_en: '42 hrs 18 min streamed',
-        sub_de: '68 Sendungen über 9 Sender · 12 Tage Streak', sub_en: '68 shows across 9 channels · 12-day streak'
+        sub_de: '68 Sendungen auf 9 Sendern · 12 Tage Streak', sub_en: '68 shows across 9 channels · 12-day streak'
     },
     {
         bg: 'linear-gradient(135deg, #0c4a6e 0%, #1d4ed8 55%, #6366f1 100%)',

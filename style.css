@@ -844,7 +844,7 @@ body {
 .dl-sub { color: var(--muted); margin-bottom: 2.5rem; }
 .dl-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 1.25rem;
 }
 .dl-card {
@@ -903,7 +903,9 @@ body {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     color: #7dd3fc;
     overflow-x: auto; white-space: nowrap;
+    scrollbar-width: none;
 }
+.dl-code::-webkit-scrollbar { display: none; }
 .dl-copy-btn {
     background: transparent; border: none; color: var(--muted);
     padding: 0.5rem 0.7rem; cursor: pointer;
@@ -922,8 +924,9 @@ body {
     transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
 }
 .dl-btn i { font-size: 1.2rem; flex-shrink: 0; }
+.dl-btn > div { min-width: 0; flex: 1; }
 .dl-btn span { display: block; line-height: 1.2; }
-.dl-btn small { font-size: 0.72rem; font-weight: 400; color: rgba(255, 255, 255, 0.68); display: block; }
+.dl-btn small { font-size: 0.72rem; font-weight: 400; color: rgba(255, 255, 255, 0.68); display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dl-btn-deb { background: var(--grad); color: #fff; box-shadow: 0 6px 20px var(--glow); }
 .dl-btn-deb:hover { transform: translateY(-2px); box-shadow: 0 10px 26px var(--glow); }
 .dl-btn-appimage { background: rgba(6, 182, 212, 0.14); border: 1px solid rgba(6, 182, 212, 0.35); color: #bae6fd; }
@@ -994,6 +997,7 @@ body {
     .hero-grid { grid-template-columns: 1fr; gap: 2.75rem; }
     .hero-copy p { max-width: 100%; }
     .bento-wrapped, .bento-player, .bento-i18n, .bento-local { grid-column: span 12; }
+    .dl-grid { grid-template-columns: repeat(2, 1fr); }
     .cl-card { grid-template-columns: 1fr; gap: 1rem; }
 
     .m-cards { grid-template-columns: repeat(3, 1fr); }
