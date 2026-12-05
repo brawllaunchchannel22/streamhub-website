@@ -317,6 +317,54 @@
 }
 .pre-wl-item:hover .pre-wl-play { color:var(--primary); }
 
+/* v3.1.0 Feature 05–07 Previews */
+.pre-wrapped-card {
+    background: linear-gradient(135deg, #312e81 0%, #7e22ce 50%, #db2777 100%);
+    border-radius: 12px;
+    padding: 1.4rem;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 12px 32px rgba(126, 34, 206, 0.35);
+}
+.pre-w-kicker { font-size: .58rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; opacity: .82; }
+.pre-w-title  { font-size: 1.3rem; font-weight: 900; margin: .25rem 0; }
+.pre-w-sub    { font-size: .72rem; opacity: .9; }
+.pre-w-pills  { display: flex; justify-content: center; gap: .4rem; margin-top: .85rem; flex-wrap: wrap; }
+.pre-w-pill   { background: rgba(0, 0, 0, .28); border: 1px solid rgba(255, 255, 255, .25); font-size: .62rem; font-weight: 600; padding: .22rem .55rem; border-radius: 99px; }
+
+.pre-player-box {
+    background: #09090d; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .1);
+}
+.pre-player-video {
+    height: 115px;
+    background: radial-gradient(circle at 35% 40%, rgba(99, 102, 241, .45), #0f172a 75%);
+    display: flex; align-items: center; justify-content: center; position: relative;
+}
+.pre-player-zoom-pill {
+    position: absolute; top: 8px; right: 8px;
+    background: rgba(99, 102, 241, .9); color: #fff;
+    font-size: .62rem; font-weight: 700; padding: .18rem .5rem; border-radius: 99px;
+}
+.pre-player-actions {
+    padding: .65rem .75rem; display: flex; flex-wrap: wrap; gap: .4rem; background: #131319;
+}
+.pre-act-chip {
+    background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12);
+    color: #e2e8f0; font-size: .62rem; font-weight: 600; padding: .24rem .55rem; border-radius: 99px;
+    display: inline-flex; align-items: center; gap: .3rem;
+}
+.pre-act-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+.pre-profile-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .55rem; margin-bottom: .75rem; }
+.pre-prof-card {
+    background: rgba(24, 24, 27, .65); border: 1px solid var(--border);
+    border-radius: 10px; padding: .7rem .5rem; text-align: center;
+}
+.pre-prof-card.active { border-color: var(--primary); background: rgba(99, 102, 241, .14); }
+.pre-prof-card i { font-size: 1.15rem; color: #a5b4fc; margin-bottom: .3rem; display: block; }
+.pre-prof-card strong { font-size: .68rem; display: block; }
+.pre-prof-card small { font-size: .56rem; color: var(--muted); }
+
 /* ---- DOWNLOAD CTA ---- */
 .feat-cta {
     padding: 5rem 1.75rem;

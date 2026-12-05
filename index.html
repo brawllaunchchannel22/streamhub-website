@@ -3,22 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StreamHub – Deutsche Mediatheken App</title>
-    <meta name="description" content="StreamHub – Alle deutschen öffentlich-rechtlichen Mediatheken in einer modernen, werbefreien App. Kostenlos für Linux und Android.">
+    <title>StreamHub v3.1.0 – Deutsche &amp; Internationale Mediatheken App</title>
+    <meta name="description" content="StreamHub v3.1.0 – Alle deutschen &amp; internationalen öffentlich-rechtlichen Mediatheken, Live-TV mit EPG, StreamHub Wrapped 2026 &amp; Player Zoom. Kostenlos für Linux, Android und Web.">
     <meta name="google-site-verification" content="kU7JcON78ftuN_B70L5JQ_Ca-2zuc93uXuCSLP4tR9s" />
     <link rel="icon" type="image/png" href="favicon.png">
-    
-    <!-- Open Graph / Google Rich Search Snippet Meta Tags -->
+
+    <!-- Open Graph / Social -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="StreamHub – Deutsche Mediatheken App">
-    <meta property="og:description" content="Alle deutschen öffentlich-rechtlichen Mediatheken (ARD, ZDF, Arte, 3Sat uvm.) in einer modernen, werbefreien App. Kostenlos für Linux & Android.">
+    <meta property="og:title" content="StreamHub v3.1.0 – Mediatheken, Live-TV &amp; Wrapped 2026">
+    <meta property="og:description" content="ARD, ZDF, ARTE, 3sat, SRF, France 24, Rai uvm. + StreamHub Wrapped 2026, Video-Zoom, 5 Sprachen &amp; 9 Themes. Kostenlos &amp; werbefrei für Linux, Android und Web.">
     <meta property="og:image" content="https://brawllaunchchannel22.github.io/streamhub-website/favicon.png">
     <meta property="og:url" content="https://brawllaunchchannel22.github.io/streamhub-website/">
     <meta name="twitter:card" content="summary_large_image">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -27,77 +28,84 @@
 <div class="hb-backdrop" id="hbBackdrop"></div>
 
 <!-- HAMBURGER SIDEBAR -->
-<aside class="hb-sidebar" id="hbSidebar">
+<aside class="hb-sidebar" id="hbSidebar" aria-label="Seitennavigation" aria-hidden="true">
     <div class="hb-top">
-        <div class="hb-logo"><i class="fas fa-tv"></i> Stream<strong>Hub</strong></div>
-        <button class="hb-close" id="hbClose"><i class="fas fa-times"></i></button>
+        <div class="hb-logo"><i class="fas fa-tv"></i> Stream<strong>Hub</strong> <span class="hb-ver-pill">v3.1.0</span></div>
+        <button class="hb-close" id="hbClose" aria-label="Menü schließen"><i class="fas fa-times"></i></button>
     </div>
     <nav class="hb-nav">
         <div class="hb-section-label">Navigation</div>
         <a href="index.html" class="hb-item hb-item-active">
             <div class="hb-item-icon"><i class="fas fa-home"></i></div>
             <div class="hb-item-text">
-                <span>Start</span>
-                <small>Startseite &amp; App-Vorschau</small>
+                <span data-i18n="nav_home">Start</span>
+                <small data-i18n="nav_home_sub">Startseite &amp; App-Vorschau</small>
+            </div>
+        </a>
+        <a href="#highlights" class="hb-item hb-close-on-click">
+            <div class="hb-item-icon"><i class="fas fa-sparkles"></i></div>
+            <div class="hb-item-text">
+                <span data-i18n="nav_whatsnew">Neu in v3.1.0</span>
+                <small data-i18n="nav_whatsnew_sub">Wrapped 2026 · Zoom · 5 Sprachen</small>
             </div>
         </a>
         <a href="features.html" class="hb-item">
             <div class="hb-item-icon"><i class="fas fa-th-large"></i></div>
             <div class="hb-item-text">
-                <span>Features</span>
-                <small>Alle Funktionen mit Preview</small>
+                <span data-i18n="nav_features">Features</span>
+                <small data-i18n="nav_features_sub">Alle Funktionen mit Preview</small>
             </div>
         </a>
         <a href="#sender" class="hb-item hb-close-on-click">
-            <div class="hb-item-icon"><i class="fas fa-tv"></i></div>
+            <div class="hb-item-icon"><i class="fas fa-satellite-dish"></i></div>
             <div class="hb-item-text">
-                <span>Sender</span>
-                <small>18+ Mediatheken &amp; Sender</small>
+                <span data-i18n="nav_channels">Sender</span>
+                <small data-i18n="nav_channels_sub">25+ Mediatheken &amp; Free-TV</small>
             </div>
         </a>
         <a href="#download" class="hb-item hb-close-on-click">
             <div class="hb-item-icon"><i class="fas fa-download"></i></div>
             <div class="hb-item-text">
-                <span>Download</span>
-                <small>DEB · Snap · Flatpak · APK</small>
+                <span data-i18n="nav_download">Download v3.1.0</span>
+                <small>DEB · AppImage · APK · Snap</small>
             </div>
         </a>
         <div class="hb-divider"></div>
-        <div class="hb-section-label">Online Nutzen</div>
-        <a href="https://brawllaunchchannel22.github.io/streamhub/" target="_blank" class="hb-item">
+        <div class="hb-section-label" data-i18n="hb_online">Online Nutzen</div>
+        <a href="https://brawllaunchchannel22.github.io/streamhub/" target="_blank" rel="noopener" class="hb-item">
             <div class="hb-item-icon"><i class="fas fa-globe"></i></div>
             <div class="hb-item-text">
-                <span>Web-Version</span>
-                <small>Direkt im Browser schauen</small>
+                <span data-i18n="nav_web">Web-Version</span>
+                <small data-i18n="nav_web_sub">Direkt im Browser schauen</small>
             </div>
         </a>
         <div class="hb-divider"></div>
         <div class="hb-section-label">Extern</div>
-        <a href="https://github.com/brawllaunchchannel22/streamhub" target="_blank" class="hb-item">
+        <a href="https://github.com/brawllaunchchannel22/streamhub" target="_blank" rel="noopener" class="hb-item">
             <div class="hb-item-icon"><i class="fab fa-github"></i></div>
             <div class="hb-item-text">
                 <span>GitHub</span>
-                <small>Quellcode &amp; Issues</small>
+                <small data-i18n="nav_gh_sub">Quellcode &amp; Issues</small>
             </div>
         </a>
-        <a href="https://github.com/brawllaunchchannel22/streamhub/releases" target="_blank" class="hb-item">
+        <a href="https://github.com/brawllaunchchannel22/streamhub/releases" target="_blank" rel="noopener" class="hb-item">
             <div class="hb-item-icon"><i class="fas fa-tag"></i></div>
             <div class="hb-item-text">
                 <span>Releases</span>
-                <small>Alle Versionen &amp; Changelogs</small>
+                <small data-i18n="nav_rel_sub">Alle Versionen &amp; Changelogs</small>
             </div>
         </a>
-        <a href="https://gitlab.com/fdroid/rfp/-/work_items/4241" target="_blank" class="hb-item">
+        <a href="https://gitlab.com/fdroid/rfp/-/work_items/4241" target="_blank" rel="noopener" class="hb-item">
             <div class="hb-item-icon"><i class="fas fa-store"></i></div>
             <div class="hb-item-text">
                 <span>F-Droid RFP</span>
-                <small>Aufnahme-Antrag #4241</small>
+                <small data-i18n="nav_fdroid_sub">Aufnahme-Antrag #4241</small>
             </div>
         </a>
     </nav>
     <div class="hb-footer">
         <span><i class="fas fa-code-branch"></i> MIT Lizenz</span>
-        <span><i class="fas fa-shield-alt"></i> Kein Tracking</span>
+        <span><i class="fas fa-shield-alt"></i> <span data-i18n="meta_notracking">Kein Tracking</span></span>
     </div>
 </aside>
 
@@ -105,25 +113,30 @@
 <header class="nav">
     <div class="nav-inner">
         <div class="nav-left-group">
-            <button class="nav-burger" id="navBurger" aria-label="Menü">
+            <button class="nav-burger" id="navBurger" aria-label="Menü" aria-expanded="false" aria-controls="hbSidebar">
                 <i class="fas fa-bars"></i>
             </button>
             <a href="index.html" class="nav-logo">
                 <i class="fas fa-tv"></i>
                 <span>Stream<strong>Hub</strong></span>
+                <span class="nav-version-badge">v3.1.0</span>
             </a>
         </div>
         <nav class="nav-links" id="navLinks">
-            <a href="index.html" class="nav-link-active">Start</a>
-            <a href="features.html">Features</a>
-            <a href="#sender">Sender</a>
-            <a href="#download">Download</a>
-            <a href="https://brawllaunchchannel22.github.io/streamhub/" target="_blank" class="nav-web-link">
-                <i class="fas fa-globe"></i> Web-App
+            <a href="index.html" class="nav-link-active" data-i18n="nav_home">Start</a>
+            <a href="#highlights" data-i18n="nav_highlights">Highlights</a>
+            <a href="features.html" data-i18n="nav_features">Features</a>
+            <a href="#sender" data-i18n="nav_channels">Sender</a>
+            <a href="#download" data-i18n="nav_download">Download</a>
+            <a href="https://brawllaunchchannel22.github.io/streamhub/" target="_blank" rel="noopener" class="nav-web-link">
+                <i class="fas fa-globe"></i> <span data-i18n="nav_webapp">Web-App</span>
             </a>
-            <a href="https://github.com/brawllaunchchannel22/streamhub" target="_blank" class="nav-gh">
+            <a href="https://github.com/brawllaunchchannel22/streamhub" target="_blank" rel="noopener" class="nav-gh">
                 <i class="fab fa-github"></i> GitHub
             </a>
+            <button class="lang-toggle-btn" id="siteLangBtn" type="button" title="Switch language">
+                <i class="fas fa-language"></i> <span id="siteLangCode">DE</span>
+            </button>
         </nav>
     </div>
 </header>
@@ -131,160 +144,131 @@
 <!-- HERO -->
 <section class="hero">
     <div class="hero-grid">
-        <!-- Left: Text -->
+        <!-- Left: Copy -->
         <div class="hero-copy">
-            <div class="hero-tag">
+            <a href="#highlights" class="hero-tag">
                 <span class="tag-dot"></span>
-                Open Source · Kostenlos · Werbefrei
-            </div>
-            <h1>
-                Alle deutschen<br>
-                Mediatheken.<br>
+                <span data-i18n="hero_pill">NEU IN v3.1.0 · WRAPPED 2026 · 5 SPRACHEN · PLAYER ZOOM</span>
+            </a>
+            <h1 data-i18n-html="hero_h1">
+                Alle Mediatheken.<br>
+                Live-TV &amp; Wrapped.<br>
                 <span class="h1-accent">Ein Ort.</span>
             </h1>
-            <p>
-                StreamHub aggregiert ARD, ZDF, Arte, 3Sat, WDR, SWR und alle weiteren öffentlich-rechtlichen Sender in einer datenschutzfreundlichen App ohne Tracking und ohne Registrierung.
+            <p data-i18n="hero_p">
+                StreamHub vereint ARD, ZDF, ARTE, 3sat, SRF, France 24, Rai &amp; über 25 Mediatheken und Live-Streams in einer superschnellen App — jetzt in v3.1.0 mit StreamHub Wrapped 2026, stufenlosem Video-Zoom, HEVC/AV1-Support, 5 Sprachen &amp; 9 Themes.
             </p>
             <div class="hero-btns">
-                <!-- Smart download button — filled by JS device detection -->
                 <a href="#download" class="btn-hero-primary" id="smartDlBtn">
-                    <i class="fas fa-download"></i> Herunterladen
+                    <i class="fas fa-download"></i> <span data-i18n="btn_dl">v3.1.0 Herunterladen</span>
                 </a>
-                <a href="https://brawllaunchchannel22.github.io/streamhub/" target="_blank" class="btn-hero-web">
-                    <i class="fas fa-globe"></i> Web-App öffnen
+                <a href="https://brawllaunchchannel22.github.io/streamhub/" target="_blank" rel="noopener" class="btn-hero-web">
+                    <i class="fas fa-globe"></i> <span data-i18n="btn_web">Web-App öffnen</span>
                 </a>
-                <a href="https://github.com/brawllaunchchannel22/streamhub" target="_blank" class="btn-hero-ghost">
-                    <i class="fab fa-github"></i> Quellcode
+                <a href="https://github.com/brawllaunchchannel22/streamhub" target="_blank" rel="noopener" class="btn-hero-ghost">
+                    <i class="fab fa-github"></i> <span data-i18n="btn_src">Quellcode</span>
                 </a>
             </div>
             <div class="smart-dl-hint" id="smartDlHint"></div>
             <div class="hero-meta">
-                <span><i class="fas fa-shield-alt"></i> Kein Tracking</span>
-                <span><i class="fas fa-user-slash"></i> Kein Account</span>
+                <span><i class="fas fa-shield-alt"></i> <span data-i18n="meta_notracking">Kein Tracking</span></span>
+                <span><i class="fas fa-user-slash"></i> <span data-i18n="meta_noaccount">Kein Account</span></span>
+                <span><i class="fas fa-language"></i> DE · EN · FR · ES · IT</span>
                 <span><i class="fas fa-code-branch"></i> MIT Lizenz</span>
+            </div>
+
+            <!-- Live Theme Switcher -->
+            <div class="hero-theme-strip">
+                <span class="hero-theme-label"><i class="fas fa-palette"></i> <span data-i18n="theme_try">Live-Theme testen:</span></span>
+                <div class="theme-orb-row" role="group" aria-label="Website Theme Vorschau">
+                    <button class="theme-orb active" data-theme="default" style="background:linear-gradient(135deg,#6366f1,#a855f7)" title="Standard Indigo"></button>
+                    <button class="theme-orb" data-theme="cyberpunk" style="background:linear-gradient(135deg,#f43f5e,#06b6d4)" title="Neon Cyberpunk"></button>
+                    <button class="theme-orb" data-theme="emerald" style="background:linear-gradient(135deg,#10b981,#3b82f6)" title="Emerald"></button>
+                    <button class="theme-orb" data-theme="sunset" style="background:linear-gradient(135deg,#f97316,#ec4899)" title="Sunset"></button>
+                    <button class="theme-orb" data-theme="ocean" style="background:linear-gradient(135deg,#0ea5e9,#6366f1)" title="Ocean Blue"></button>
+                    <button class="theme-orb" data-theme="amoled" style="background:#000;border-color:#818cf8" title="AMOLED Black"></button>
+                </div>
             </div>
         </div>
 
-        <!-- Right: App Mockup -->
+        <!-- Right: Live App Mockup v3.1.0 -->
         <div class="hero-mockup" id="preview">
             <div class="mockup-shell">
-                <!-- Window chrome -->
                 <div class="mockup-bar">
-                    <div class="mockup-dots">
-                        <span></span><span></span><span></span>
-                    </div>
-                    <span class="mockup-url">StreamHub v3.0.3</span>
+                    <div class="mockup-dots"><span></span><span></span><span></span></div>
+                    <span class="mockup-url">StreamHub v3.1.0</span>
+                    <span class="mockup-badge-new">LIVE EPG + WRAPPED</span>
                 </div>
 
-                <!-- Real StreamHub navbar -->
                 <div class="mockup-nav">
                     <div class="mockup-nav-l">
                         <span class="m-logo"><i class="fas fa-tv"></i> Stream<strong>Hub</strong></span>
                         <div class="m-cats">
-                            <span class="m-cat is-active">Start</span>
+                            <span class="m-cat is-active" data-i18n="m_home">Start</span>
                             <span class="m-cat">Live TV</span>
-                            <span class="m-cat"><i class="far fa-clock"></i> Später</span>
-                            <span class="m-cat">Dokus</span>
-                            <span class="m-cat">Krimi</span>
-                            <span class="m-cat">Filme</span>
+                            <span class="m-cat" data-i18n="m_later">Später</span>
+                            <span class="m-cat">Playlists</span>
+                            <span class="m-cat" data-i18n="m_docs">Dokus</span>
                         </div>
                     </div>
                     <div class="mockup-nav-r">
-                        <div class="m-search">
-                            <i class="fas fa-search"></i>
-                            <span>Suche nach Sendungen...</span>
-                        </div>
-                        <div class="m-iconbtn"><i class="fas fa-sliders-h"></i></div>
+                        <div class="m-search"><i class="fas fa-search"></i> <span data-i18n="m_search">Suche...</span></div>
+                        <span class="m-profile-pill"><i class="fas fa-user"></i> Hauptprofil</span>
                     </div>
                 </div>
 
-                <!-- Content area -->
                 <div class="mockup-body">
-                    <!-- Section 1: Empfehlungen -->
+                    <div class="m-wrapped-strip">
+                        <div>
+                            <strong>✨ <span data-i18n="m_w_title">Dein StreamHub Wrapped 2026 ist da</span></strong>
+                            <small data-i18n="m_w_sub">Top-Sender, Sehzeit, Streak &amp; PNG-Poster-Export</small>
+                        </div>
+                        <a href="#highlights" class="m-wrapped-cta" data-i18n="m_w_cta">Vorschau</a>
+                    </div>
+
                     <div class="m-sec-header">
-                        <span><i class="fas fa-fire m-fire"></i> Für dich empfohlen</span>
-                        <span class="m-count">60 Ergebnisse</span>
+                        <span><i class="fas fa-fire m-fire"></i> <span data-i18n="m_rec">Für dich empfohlen</span></span>
+                        <span class="m-count" data-i18n="m_res">60 Ergebnisse</span>
                     </div>
                     <div class="m-cards">
                         <div class="m-card">
-                            <div class="m-thumb m-arte">
-                                <span class="m-badge" style="background:#ff4500">ARTE</span>
-                                <span class="m-dur">52 Min</span>
-                                <div class="m-play"><i class="fas fa-play"></i></div>
-                            </div>
-                            <div class="m-info">
-                                <div class="m-ch" style="color:#ff7043"><i class="fas fa-circle" style="font-size:0.45rem"></i> ARTE.DE</div>
-                                <div class="m-title">360° Reportage – Japans Bogenschützen zu Pferde</div>
-                                <div class="m-meta">vor 1 Woche · 52 Min</div>
-                            </div>
+                            <div class="m-thumb m-arte"><span class="m-badge" style="background:#ff4500">ARTE</span><span class="m-dur">52 Min</span><div class="m-play"><i class="fas fa-play"></i></div></div>
+                            <div class="m-info"><div class="m-ch" style="color:#fb923c">● ARTE.DE</div><div class="m-title">360° Reportage – Bogenschützen</div><div class="m-meta">52 Min · HD</div></div>
                         </div>
                         <div class="m-card">
-                            <div class="m-thumb m-br">
-                                <span class="m-badge" style="background:#0066cc">BR</span>
-                                <span class="m-dur">28 Min</span>
-                                <div class="m-play"><i class="fas fa-play"></i></div>
-                            </div>
-                            <div class="m-info">
-                                <div class="m-ch" style="color:#42a5f5"><i class="fas fa-circle" style="font-size:0.45rem"></i> BR</div>
-                                <div class="m-title">Abifahrt – Wenn Schüler die Reiseleitung übernehmen</div>
-                                <div class="m-meta">vor 2 Tagen · 28 Min</div>
-                            </div>
+                            <div class="m-thumb m-br"><span class="m-badge" style="background:#0066cc">BR</span><span class="m-dur">28 Min</span><div class="m-play"><i class="fas fa-play"></i></div></div>
+                            <div class="m-info"><div class="m-ch" style="color:#60a5fa">● BR</div><div class="m-title">Alpen-Doku über den Wolken</div><div class="m-meta">28 Min · HD</div></div>
                         </div>
                         <div class="m-card">
-                            <div class="m-thumb m-swr">
-                                <span class="m-badge" style="background:#cc0000">SWR</span>
-                                <span class="m-dur">43 Min</span>
-                                <div class="m-play"><i class="fas fa-play"></i></div>
-                            </div>
-                            <div class="m-info">
-                                <div class="m-ch" style="color:#ef5350"><i class="fas fa-circle" style="font-size:0.45rem"></i> SWR</div>
-                                <div class="m-title">Mit dem Zug durchs Erzgebirge im Winter</div>
-                                <div class="m-meta">vor 2 Tagen · 43 Min</div>
-                            </div>
+                            <div class="m-thumb m-swr"><span class="m-badge" style="background:#cc0000">SWR</span><span class="m-dur">43 Min</span><div class="m-play"><i class="fas fa-play"></i></div></div>
+                            <div class="m-info"><div class="m-ch" style="color:#f87171">● SWR</div><div class="m-title">Eisenbahnromantik Erzgebirge</div><div class="m-meta">43 Min · HD</div></div>
                         </div>
                         <div class="m-card">
-                            <div class="m-thumb m-zdf">
-                                <span class="m-badge" style="background:#e2001a">ZDF</span>
-                                <span class="m-live-badge">● LIVE</span>
-                                <div class="m-play"><i class="fas fa-play"></i></div>
-                            </div>
-                            <div class="m-info">
-                                <div class="m-ch" style="color:#ef9a9a"><i class="fas fa-circle" style="font-size:0.45rem;color:#ef4444"></i> ZDF</div>
-                                <div class="m-title">heute journal – Nachrichten aus aller Welt</div>
-                                <div class="m-meta">LIVE · gerade jetzt</div>
-                            </div>
+                            <div class="m-thumb m-zdf"><span class="m-badge" style="background:#e2001a">ZDF</span><span class="m-live-badge">● LIVE</span><div class="m-play"><i class="fas fa-play"></i></div></div>
+                            <div class="m-info"><div class="m-ch" style="color:#fca5a5">● ZDF</div><div class="m-title">heute journal · Aktuell</div><div class="m-meta">LIVE · EPG</div></div>
                         </div>
                         <div class="m-card">
-                            <div class="m-thumb m-ard">
-                                <span class="m-badge" style="background:#004f9e">ARD</span>
-                                <span class="m-dur">90 Min</span>
-                                <div class="m-play"><i class="fas fa-play"></i></div>
-                            </div>
-                            <div class="m-info">
-                                <div class="m-ch" style="color:#64b5f6"><i class="fas fa-circle" style="font-size:0.45rem"></i> ARD</div>
-                                <div class="m-title">Tatort: Borowski und das Haus der Geister</div>
-                                <div class="m-meta">vor 5 Tagen · 90 Min</div>
-                            </div>
+                            <div class="m-thumb m-ard"><span class="m-badge" style="background:#004f9e">ARD</span><span class="m-dur">90 Min</span><div class="m-play"><i class="fas fa-play"></i></div></div>
+                            <div class="m-info"><div class="m-ch" style="color:#93c5fd">● ARD</div><div class="m-title">Tatort: Haus der Geister</div><div class="m-meta">90 Min · 1.5×</div></div>
                         </div>
                     </div>
 
-                    <!-- Section 2: Live TV -->
-                    <div class="m-sec-header" style="margin-top:0.9rem">
-                        <span><i class="fas fa-circle m-live-dot"></i> Live TV</span>
-                        <span class="m-count">18 Sender</span>
+                    <div class="m-sec-header" style="margin-top:0.85rem">
+                        <span><i class="fas fa-circle m-live-dot"></i> Live TV &amp; EPG</span>
+                        <span class="m-count" data-i18n="m_live_cnt">25+ Sender weltweit</span>
                     </div>
                     <div class="m-live-chips">
                         <div class="m-chip m-chip-active"><i class="fas fa-tv"></i> ARD <span class="chip-live">●</span></div>
                         <div class="m-chip"><i class="fas fa-tv"></i> ZDF</div>
-                        <div class="m-chip"><i class="fas fa-tv"></i> Arte</div>
-                        <div class="m-chip"><i class="fas fa-tv"></i> 3Sat</div>
-                        <div class="m-chip"><i class="fas fa-tv"></i> WDR</div>
-                        <div class="m-chip"><i class="fas fa-tv"></i> SWR</div>
-                        <div class="m-chip"><i class="fas fa-tv"></i> BR</div>
+                        <div class="m-chip"><i class="fas fa-tv"></i> ARTE</div>
+                        <div class="m-chip"><i class="fas fa-tv"></i> 3sat</div>
+                        <div class="m-chip"><i class="fas fa-globe"></i> SRF info</div>
+                        <div class="m-chip"><i class="fas fa-globe"></i> France 24</div>
+                        <div class="m-chip"><i class="fas fa-globe"></i> Rai 1</div>
+                        <div class="m-chip"><i class="fas fa-globe"></i> NHK</div>
                     </div>
                 </div>
             </div>
-            <!-- Glow under mockup -->
             <div class="mockup-glow"></div>
         </div>
     </div>
@@ -293,68 +277,164 @@
 <!-- STATS BAR -->
 <div class="stats-bar">
     <div class="stats-inner">
-        <div class="stat-item">
-            <span class="stat-num">18+</span>
-            <span class="stat-label">Sender & Mediatheken</span>
-        </div>
+        <div class="stat-item"><span class="stat-num">25+</span><span class="stat-label" data-i18n="stat_ch">Sender &amp; Mediatheken</span></div>
         <div class="stat-div"></div>
-        <div class="stat-item">
-            <span class="stat-num">4</span>
-            <span class="stat-label">Plattformen</span>
-        </div>
+        <div class="stat-item"><span class="stat-num">5</span><span class="stat-label" data-i18n="stat_lang">Sprachen (DE/EN/FR/ES/IT)</span></div>
         <div class="stat-div"></div>
-        <div class="stat-item">
-            <span class="stat-num">MIT</span>
-            <span class="stat-label">Open Source Lizenz</span>
-        </div>
+        <div class="stat-item"><span class="stat-num">9</span><span class="stat-label" data-i18n="stat_themes">Themes &amp; Material You</span></div>
         <div class="stat-div"></div>
-        <div class="stat-item">
-            <span class="stat-num">0</span>
-            <span class="stat-label">Tracking / Werbung</span>
-        </div>
+        <div class="stat-item"><span class="stat-num">0</span><span class="stat-label" data-i18n="stat_track">Tracking / Werbung</span></div>
     </div>
 </div>
+
+<!-- v3.1.0 INTERACTIVE HOLO BENTO SHOWCASE -->
+<section id="highlights" class="section bento-sec">
+    <div class="section-inner">
+        <div class="sec-label" data-i18n="bento_lbl">Release Highlight · v3.1.0</div>
+        <h2 data-i18n="bento_h2">StreamHub Wrapped 2026 &amp; Player 2.0</h2>
+        <p class="sec-lead" data-i18n="bento_lead">Teste die neuen Highlights aus Version 3.1.0 direkt hier — interaktive Story-Karten, stufenloser Video-Zoom, 5 Sprachen und Offline-Features ohne Cloud-Zwang.</p>
+
+        <div class="bento-grid">
+            <!-- Bento 1: Interactive Wrapped 2026 Live Story Widget -->
+            <div class="bento-card bento-wrapped reveal-on-scroll">
+                <div>
+                    <span class="bento-tag"><i class="fas fa-sparkles"></i> StreamHub Wrapped 2026</span>
+                    <h3 style="margin-top:.7rem" data-i18n="w_card_h3">Dein Streaming-Jahr als Holografische Story</h3>
+                    <p style="margin-top:.35rem" data-i18n="w_card_p">Mit 118-BPM Synth-Soundtrack, Beat-Equalizer, Top-Sendern, Themen-Ranking, Streak-Statistik, Streamer-Persönlichkeit &amp; direktem PNG-Poster-Export für Handy &amp; Desktop.</p>
+                </div>
+
+                <div class="wrapped-stage" id="wrappedStage">
+                    <div style="display:flex;align-items:center;gap:8px;">
+                        <div class="wrapped-stage-bars" style="flex:1">
+                            <div class="wrapped-seg active" data-slide="0"></div>
+                            <div class="wrapped-seg" data-slide="1"></div>
+                            <div class="wrapped-seg" data-slide="2"></div>
+                            <div class="wrapped-seg" data-slide="3"></div>
+                        </div>
+                        <button class="wrapped-pause-btn" id="wrappedPauseBtn" type="button" aria-label="Story pausieren">
+                            <i class="fas fa-pause"></i>
+                        </button>
+                    </div>
+                    <div class="wrapped-slide-body">
+                        <div class="wrapped-kicker" id="wSlideKicker">JAHRESRÜCKBLICK 2026</div>
+                        <div class="wrapped-hero-stat" id="wSlideTitle">42 Std. 18 Min gestreamt</div>
+                        <div class="wrapped-sub" id="wSlideSub">68 Sendungen across 9 Sender · 12 Tage Streak</div>
+                    </div>
+                    <div class="wrapped-eq" id="wrappedEq" aria-hidden="true">
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                </div>
+
+                <div class="wrapped-slide-pills" role="tablist" aria-label="Wrapped Story Folien">
+                    <button class="w-tab-btn active" data-slide="0" type="button">⏱️ <span data-i18n="ws_time">Sehzeit</span></button>
+                    <button class="w-tab-btn" data-slide="1" type="button">📺 <span data-i18n="ws_ch">Top-Sender</span></button>
+                    <button class="w-tab-btn" data-slide="2" type="button">🔥 <span data-i18n="ws_top">Top-Themen</span></button>
+                    <button class="w-tab-btn" data-slide="3" type="button">🏆 Persona</button>
+                </div>
+            </div>
+
+            <!-- Bento 2: Interactive Player Zoom Demo -->
+            <div class="bento-card bento-player reveal-on-scroll">
+                <div>
+                    <span class="bento-tag"><i class="fas fa-search-plus"></i> Player 2.0</span>
+                    <h3 style="margin-top:.7rem" data-i18n="z_card_h3">Stufenloser Video-Zoom &amp; PiP</h3>
+                    <p style="margin-top:.35rem" data-i18n="z_card_p">Zoom per Button, Strg+Mausrad oder 2-Finger-Pinch — auch im Vollbild &amp; Android-Querformat. Plus Picture-in-Picture, Miniplayer &amp; Speed-Control.</p>
+                </div>
+
+                <div class="zoom-demo-box">
+                    <div class="zoom-demo-screen">
+                        <div class="zoom-demo-frame" id="zoomDemoFrame">
+                            <i class="fas fa-play-circle" style="font-size:1.75rem;margin-bottom:.25rem;color:#c7d2fe"></i>
+                            <span>StreamHub Player</span>
+                        </div>
+                        <span class="zoom-demo-badge" id="zoomDemoBadge">1.0×</span>
+                    </div>
+                    <div class="zoom-demo-controls" role="group" aria-label="Video Zoom testen">
+                        <button class="z-btn active" data-zoom="1" type="button">1.0×</button>
+                        <button class="z-btn" data-zoom="1.25" type="button">1.25×</button>
+                        <button class="z-btn" data-zoom="1.5" type="button">1.5×</button>
+                        <button class="z-btn" data-zoom="2" type="button">2.0×</button>
+                        <button class="z-btn" data-zoom="fill" type="button">Fill / Crop</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bento 3: 5 Languages & 9 Themes -->
+            <div class="bento-card bento-i18n reveal-on-scroll">
+                <div>
+                    <span class="bento-tag"><i class="fas fa-globe-europe"></i> Mehrsprachig &amp; Adaptiv</span>
+                    <h3 style="margin-top:.7rem" data-i18n="i_card_h3">5 Sprachen &amp; 9 Themes (inkl. Material You)</h3>
+                    <p style="margin-top:.35rem" data-i18n="i_card_p">Wechsle die gesamte Oberfläche sofort zwischen Deutsch, Englisch, Französisch, Spanisch und Italienisch — auf Android inklusive Material You Farben &amp; XRecorder-Audio.</p>
+                </div>
+                <div class="pill-cluster">
+                    <span class="spec-pill"><i class="fas fa-language"></i> Deutsch</span>
+                    <span class="spec-pill"><i class="fas fa-language"></i> English</span>
+                    <span class="spec-pill"><i class="fas fa-language"></i> Français</span>
+                    <span class="spec-pill"><i class="fas fa-language"></i> Español</span>
+                    <span class="spec-pill"><i class="fas fa-language"></i> Italiano</span>
+                    <span class="spec-pill"><i class="fas fa-mobile-alt"></i> Material You</span>
+                </div>
+            </div>
+
+            <!-- Bento 4: Local HEVC/AV1 Videos + Multi-Profile & JSON Backup -->
+            <div class="bento-card bento-local reveal-on-scroll">
+                <div>
+                    <span class="bento-tag"><i class="fas fa-hdd"></i> Lokal · Offline · Privat</span>
+                    <h3 style="margin-top:.7rem" data-i18n="l_card_h3">Lokale Videos (HEVC / AV1), Offline-Downloads &amp; Profile</h3>
+                    <p style="margin-top:.35rem" data-i18n="l_card_p">Scanne eigene Video-Ordner am PC (inkl. OBS HEVC H.265 &amp; AV1 Hardware-Dekodierung), speichere Sendungen offline, trenne Profile für Familie &amp; Kinder-Modus und synchronisiere alles per JSON Backup — ohne Server oder Account.</p>
+                </div>
+                <div class="pill-cluster">
+                    <span class="spec-pill"><i class="fas fa-film"></i> HEVC &amp; AV1 Player</span>
+                    <span class="spec-pill"><i class="fas fa-download"></i> Download-Manager</span>
+                    <span class="spec-pill"><i class="fas fa-child"></i> Kinder-Profil Filter</span>
+                    <span class="spec-pill"><i class="fas fa-file-export"></i> JSON Gerät-Sync</span>
+                    <span class="spec-pill"><i class="fas fa-tv"></i> TMDb Poster &amp; Trailer</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
 <!-- FEATURES -->
 <section id="features" class="section features-sec">
     <div class="section-inner">
-        <div class="sec-label">Warum StreamHub?</div>
-        <h2>Einfach. Schnell. Offen.</h2>
+        <div class="sec-label" data-i18n="why_lbl">Warum StreamHub?</div>
+        <h2 data-i18n="why_h2">Einfach. Schnell. Offen.</h2>
         <div class="feat-grid">
-            <div class="feat-card">
+            <div class="feat-card reveal-on-scroll">
                 <div class="feat-icon"><i class="fas fa-bolt"></i></div>
-                <h3>Sofort losschauen</h3>
-                <p>Keine Registrierung, kein Login, keine Verifikation. App starten, Sender wählen, schauen – das war's.</p>
+                <h3 data-i18n="f1_h">Sofort losschauen</h3>
+                <p data-i18n="f1_p">Keine Registrierung, kein Login, keine Werbung. App starten, Sender oder Doku wählen, streamen — fertig.</p>
             </div>
-            <div class="feat-card">
+            <div class="feat-card reveal-on-scroll">
                 <div class="feat-icon"><i class="fas fa-layer-group"></i></div>
-                <h3>Alles aggregiert</h3>
-                <p>ARD, ZDF, Arte, 3Sat, WDR, SWR, BR und alle regionalen Mediatheken an einem Ort statt auf 10 verschiedenen Webseiten.</p>
+                <h3 data-i18n="f2_h">Alles an einem Ort</h3>
+                <p data-i18n="f2_p">ARD, ZDF, ARTE, 3sat, SRF, France 24, Rai und alle Regional-Sender vereint statt zig Tabs und Apps.</p>
             </div>
-            <div class="feat-card">
+            <div class="feat-card reveal-on-scroll">
                 <div class="feat-icon"><i class="fas fa-user-shield"></i></div>
-                <h3>Datenschutz by Design</h3>
-                <p>Kein Tracking, keine Analytics, keine Cloud. StreamHub läuft komplett lokal auf deinem Gerät.</p>
+                <h3 data-i18n="f3_h">Datenschutz by Design</h3>
+                <p data-i18n="f3_p">Kein Tracking, keine Telemetrie, keine Cloud-Pflicht. Verlauf, Merklisten &amp; Profile bleiben lokal auf deinem Gerät.</p>
             </div>
-            <div class="feat-card">
+            <div class="feat-card reveal-on-scroll">
                 <div class="feat-icon"><i class="fas fa-search"></i></div>
-                <h3>Senderübergreifende Suche</h3>
-                <p>Suche einmal und finde Inhalte von allen Sendern gleichzeitig. Nach Thema, Titel, Genre oder Datum.</p>
+                <h3 data-i18n="f4_h">Senderübergreifende Suche</h3>
+                <p data-i18n="f4_p">Durchsuche zehntausende Beiträge gleichzeitig und filtere blitzschnell nach Sender, Genre, Länge oder Datum.</p>
             </div>
-            <div class="feat-card">
+            <div class="feat-card reveal-on-scroll">
                 <div class="feat-icon"><i class="fas fa-satellite-dish"></i></div>
-                <h3>Live TV & Mediathek</h3>
-                <p>Schaue laufende Sendungen live oder stöbere durch das komplette Mediatheken-Archiv aller Sender.</p>
+                <h3 data-i18n="f5_h">Live TV mit EPG</h3>
+                <p data-i18n="f5_p">Alle öffentlich-rechtlichen &amp; ausgewählten internationalen Free-TV-Streams inklusive laufender &amp; nächster Sendung.</p>
             </div>
-            <div class="feat-card">
+            <div class="feat-card reveal-on-scroll">
                 <div class="feat-icon"><i class="fas fa-code-branch"></i></div>
-                <h3>Open Source (MIT)</h3>
-                <p>Transparenter Quellcode auf GitHub. Fork es, baue es, verbessere es – die Community ist willkommen.</p>
+                <h3 data-i18n="f6_h">Open Source (MIT)</h3>
+                <p data-i18n="f6_p">Vollständig einsehbarer Quellcode auf GitHub. F-Droid ready ohne proprietäre Blobs oder Tracker-SDKs.</p>
             </div>
         </div>
         <div style="text-align:center;margin-top:2.5rem">
             <a href="features.html" class="btn-features-more">
-                <i class="fas fa-th-large"></i> Alle Features mit App-Vorschau ansehen
+                <i class="fas fa-th-large"></i> <span data-i18n="btn_all_feat">Alle 7 Features mit App-Vorschau ansehen</span>
                 <i class="fas fa-arrow-right" style="font-size:.8rem"></i>
             </a>
         </div>
@@ -364,27 +444,72 @@
 <!-- SENDER -->
 <section id="sender" class="section sender-sec">
     <div class="section-inner">
-        <div class="sec-label">Unterstützte Sender</div>
-        <h2>18+ Mediatheken, ein Interface</h2>
+        <div class="sec-label" data-i18n="ch_lbl">Unterstützte Sender &amp; Live-Streams</div>
+        <h2 data-i18n="ch_h2">25+ Mediatheken &amp; Free-TV-Sender</h2>
+
+        <div class="sender-group-label" data-i18n="ch_g1">Deutschland · Öffentlich-Rechtlich &amp; Free-TV</div>
         <div class="sender-chips">
             <span class="s-chip s-chip-ard">ARD Mediathek</span>
             <span class="s-chip s-chip-zdf">ZDFmediathek</span>
-            <span class="s-chip s-chip-arte">Arte</span>
-            <span class="s-chip s-chip-3sat">3Sat</span>
+            <span class="s-chip s-chip-arte">ARTE</span>
+            <span class="s-chip s-chip-3sat">3sat</span>
             <span class="s-chip">WDR</span>
             <span class="s-chip">SWR</span>
             <span class="s-chip">BR</span>
             <span class="s-chip">MDR</span>
             <span class="s-chip">NDR</span>
-            <span class="s-chip">RBB</span>
+            <span class="s-chip">rbb</span>
             <span class="s-chip">HR</span>
             <span class="s-chip">SR</span>
-            <span class="s-chip">KiKa</span>
+            <span class="s-chip">KiKA</span>
             <span class="s-chip">Phoenix</span>
             <span class="s-chip">tagesschau24</span>
             <span class="s-chip">ZDFneo</span>
-            <span class="s-chip">One</span>
+            <span class="s-chip">ONE</span>
             <span class="s-chip">ZDFinfo</span>
+            <span class="s-chip">ARD alpha</span>
+            <span class="s-chip">WELT</span>
+            <span class="s-chip">n-tv</span>
+            <span class="s-chip">Deluxe Music</span>
+            <span class="s-chip">Welt der Wunder</span>
+            <span class="s-chip">Bibel TV</span>
+        </div>
+
+        <div class="sender-group-label" data-i18n="ch_g2">Schweiz · Frankreich · Italien · International (Neu in v3.1.0)</div>
+        <div class="sender-chips">
+            <span class="s-chip s-chip-intl">SRF info</span>
+            <span class="s-chip s-chip-intl">RTS 1</span>
+            <span class="s-chip s-chip-intl">France 24 (FR / EN / ES)</span>
+            <span class="s-chip s-chip-intl">TV5MONDE Europe</span>
+            <span class="s-chip s-chip-intl">BFM TV</span>
+            <span class="s-chip s-chip-intl">Euronews Français</span>
+            <span class="s-chip s-chip-intl">Rai 1 HD</span>
+            <span class="s-chip s-chip-intl">Rai News 24 HD</span>
+            <span class="s-chip s-chip-intl">ABC News Live</span>
+            <span class="s-chip s-chip-intl">Bloomberg Originals</span>
+            <span class="s-chip s-chip-intl">NHK World-Japan</span>
+        </div>
+    </div>
+</section>
+
+<!-- CHANGELOG v3.1.0 -->
+<section class="section changelog-sec">
+    <div class="section-inner">
+        <div class="sec-label">Changelog</div>
+        <h2 data-i18n="cl_h2">Was ist neu in Version 3.1.0?</h2>
+        <div class="cl-card reveal-on-scroll">
+            <div>
+                <div class="cl-ver">v3.1.0</div>
+                <div class="cl-date">Android · Linux · Web<br>versionCode 10 · F-Droid ready</div>
+            </div>
+            <ul class="cl-list">
+                <li><i class="fas fa-check-circle"></i> <span data-i18n="cl_1">StreamHub Wrapped 2026 Holo-Story mit 118-BPM Synth-Beat &amp; PNG-Export (Desktop &amp; Android)</span></li>
+                <li><i class="fas fa-check-circle"></i> <span data-i18n="cl_2">Video-Player Zoom (1.25×–3.0×, Ausfüllen/Crop &amp; Vollbild-Pan) ohne Grid-Störung</span></li>
+                <li><i class="fas fa-check-circle"></i> <span data-i18n="cl_3">Lokale Videos auf Linux mit HEVC (H.265) &amp; AV1 Hardware-Dekodierung + Range-Streaming</span></li>
+                <li><i class="fas fa-check-circle"></i> <span data-i18n="cl_4">Internationale Free-TV-Live-Streams (SRF, France 24, Rai 1, NHK World, Bloomberg) mit EPG</span></li>
+                <li><i class="fas fa-check-circle"></i> <span data-i18n="cl_5">Vollständig mehrsprachiges UI (DE, EN, FR, ES, IT) inkl. Einstellungen, Profil-Modals &amp; Wrapped</span></li>
+                <li><i class="fas fa-check-circle"></i> <span data-i18n="cl_6">Android: Internes Audio-Recording (z. B. XRecorder) + schnelleres Buffering auf iPad/Mobile</span></li>
+            </ul>
         </div>
     </div>
 </section>
@@ -392,117 +517,134 @@
 <!-- DOWNLOAD -->
 <section id="download" class="section download-sec">
     <div class="section-inner">
-        <div class="sec-label">Download</div>
-        <h2>Wähle deine Plattform</h2>
-        <p class="dl-sub">Kostenlos, open source, keine Registrierung.</p>
+        <div class="sec-label">Download · <span id="dlVerBadge">v3.1.0</span></div>
+        <h2 data-i18n="dl_h2">Wähle deine Plattform</h2>
+        <p class="dl-sub" data-i18n="dl_sub">Kostenlos, Open Source (MIT), ohne Registrierung und werbefrei.</p>
 
         <div class="dl-grid">
 
-            <!-- DEB -->
-            <div class="dl-card dl-card-main">
+            <!-- Linux DEB -->
+            <div class="dl-card dl-card-main reveal-on-scroll">
                 <div class="dl-card-top">
-                    <div class="dl-platform-icon dl-ubuntu">
-                        <i class="fab fa-ubuntu"></i>
-                    </div>
+                    <div class="dl-platform-icon dl-ubuntu"><i class="fab fa-ubuntu"></i></div>
                     <div>
-                        <h3>Linux <span class="dl-format">.deb</span></h3>
+                        <h3>Linux <span class="dl-format">.deb</span> <span class="dl-rec-tag" data-i18n="dl_rec">Empfohlen</span></h3>
                         <div class="dl-compat">Ubuntu · Linux Mint · Debian · Pop!_OS</div>
                     </div>
                 </div>
-                <p>Debian-Paket – Doppelklick startet den Software-Manager. Oder per Terminal:</p>
-                <div class="dl-code">sudo dpkg -i streamhub_3.0.3_amd64.deb</div>
-                <a href="https://github.com/brawllaunchchannel22/streamhub/releases/download/3.0.4/streamhub_3.0.3_amd64.deb" id="linkDeb" target="_blank" class="dl-btn dl-btn-deb">
+                <p data-i18n="dl_deb_p">Debian-Paket — Doppelklick startet die Installation oder bequem per Terminal:</p>
+                <div class="dl-code-wrap">
+                    <div class="dl-code" id="codeDeb">sudo dpkg -i streamhub_3.1.0_amd64.deb</div>
+                    <button class="dl-copy-btn" data-copy="codeDeb" type="button" aria-label="Befehl kopieren"><i class="far fa-copy"></i></button>
+                </div>
+                <a href="https://github.com/brawllaunchchannel22/streamhub/releases/download/v3.1.0/streamhub_3.1.0_amd64.deb" id="linkDeb" target="_blank" rel="noopener" class="dl-btn dl-btn-deb">
                     <i class="fas fa-download"></i>
                     <div>
-                        <span>Herunterladen</span>
-                        <small>streamhub_3.0.3_amd64.deb · 91 MB</small>
+                        <span data-i18n="dl_now">Herunterladen</span>
+                        <small id="metaDeb">streamhub_3.1.0_amd64.deb · ~96 MB</small>
                     </div>
                 </a>
             </div>
 
-            <!-- Snap -->
-            <div class="dl-card">
+            <!-- Linux AppImage -->
+            <div class="dl-card reveal-on-scroll">
                 <div class="dl-card-top">
-                    <div class="dl-platform-icon dl-snap">
-                        <i class="fas fa-box"></i>
-                    </div>
+                    <div class="dl-platform-icon dl-appimage"><i class="fas fa-box-open"></i></div>
                     <div>
-                        <h3>Linux <span class="dl-format">.snap</span></h3>
-                        <div class="dl-compat">Arch · Manjaro · Fedora · openSUSE</div>
+                        <h3>Linux <span class="dl-format">.AppImage</span></h3>
+                        <div class="dl-compat">Arch · Fedora · openSUSE · Universal x64</div>
                     </div>
                 </div>
-                <p>Snap-Paket mit automatischen Updates. Läuft auf fast jeder Linux-Distribution:</p>
-                <div class="dl-code">sudo snap install --dangerous streamhub_3.0.3_amd64.snap</div>
-                <a href="https://github.com/brawllaunchchannel22/streamhub/releases/download/3.0.4/streamhub_3.0.3_amd64.snap" id="linkSnap" target="_blank" class="dl-btn dl-btn-snap">
+                <p data-i18n="dl_app_p">Keine Installation nötig — ausführbar machen &amp; direkt auf jeder Linux-Distro starten:</p>
+                <div class="dl-code-wrap">
+                    <div class="dl-code" id="codeAppImage">chmod +x StreamHub-3.1.0.AppImage &amp;&amp; ./StreamHub-3.1.0.AppImage</div>
+                    <button class="dl-copy-btn" data-copy="codeAppImage" type="button" aria-label="Befehl kopieren"><i class="far fa-copy"></i></button>
+                </div>
+                <a href="https://github.com/brawllaunchchannel22/streamhub/releases/download/v3.1.0/StreamHub-3.1.0.AppImage" id="linkAppImage" target="_blank" rel="noopener" class="dl-btn dl-btn-appimage">
                     <i class="fas fa-download"></i>
                     <div>
-                        <span>Herunterladen</span>
-                        <small>streamhub_3.0.3_amd64.snap · 122 MB</small>
+                        <span data-i18n="dl_now">Herunterladen</span>
+                        <small id="metaAppImage">StreamHub-3.1.0.AppImage · ~156 MB</small>
                     </div>
                 </a>
             </div>
 
             <!-- Android APK -->
-            <div class="dl-card">
+            <div class="dl-card reveal-on-scroll">
                 <div class="dl-card-top">
-                    <div class="dl-platform-icon dl-android">
-                        <i class="fab fa-android"></i>
-                    </div>
+                    <div class="dl-platform-icon dl-android"><i class="fab fa-android"></i></div>
                     <div>
                         <h3>Android <span class="dl-format">.apk</span></h3>
-                        <div class="dl-compat">Smartphone · Tablet · Android TV · FireTV</div>
+                        <div class="dl-compat">Smartphone · Tablet · Android TV · Material You</div>
                     </div>
                 </div>
-                <p>APK direkt installieren. Vorher in Einstellungen → Apps → "Unbekannte Quellen" aktivieren.</p>
-                <div class="dl-code">StreamHub-debug.apk</div>
-                <a href="https://github.com/brawllaunchchannel22/streamhub/releases/download/3.0.4/StreamHub-debug.apk" id="linkApk" target="_blank" class="dl-btn dl-btn-apk">
+                <p data-i18n="dl_apk_p">Signierte Release-APK inkl. Material You Farben, Querformat-Player &amp; Audio-Recording-Support:</p>
+                <div class="dl-code-wrap">
+                    <div class="dl-code" id="codeApk">adb install -r streamhub-3.1.0.apk</div>
+                    <button class="dl-copy-btn" data-copy="codeApk" type="button" aria-label="Befehl kopieren"><i class="far fa-copy"></i></button>
+                </div>
+                <a href="https://github.com/brawllaunchchannel22/streamhub/releases/download/v3.1.0/streamhub-3.1.0.apk" id="linkApk" target="_blank" rel="noopener" class="dl-btn dl-btn-apk">
                     <i class="fab fa-android"></i>
                     <div>
-                        <span>Herunterladen</span>
-                        <small>StreamHub-debug.apk · APK</small>
+                        <span data-i18n="dl_now">Herunterladen</span>
+                        <small id="metaApk">streamhub-3.1.0.apk · ~4,9 MB</small>
                     </div>
                 </a>
             </div>
 
-            <!-- Flatpak -->
-            <div class="dl-card">
+            <!-- Web App -->
+            <div class="dl-card reveal-on-scroll">
                 <div class="dl-card-top">
-                    <div class="dl-platform-icon dl-flatpak">
-                        <i class="fas fa-cube"></i>
-                    </div>
+                    <div class="dl-platform-icon dl-web"><i class="fas fa-globe"></i></div>
                     <div>
-                        <h3>Linux <span class="dl-format">.flatpak</span></h3>
-                        <div class="dl-compat">GNOME Software · KDE Discover</div>
+                        <h3>Web-App <span class="dl-format">Browser</span></h3>
+                        <div class="dl-compat">Windows · macOS · iPad · iPhone · ChromeOS</div>
                     </div>
                 </div>
-                <p>Flatpak-Paket – sandboxed und auf allen Distros mit Flatpak-Support lauffähig:</p>
-                <div class="dl-code">flatpak install StreamHub-3.0.3-x86_64.flatpak</div>
-                <a href="https://github.com/brawllaunchchannel22/streamhub/releases/download/3.0.4/StreamHub-3.0.3-x86_64.flatpak" id="linkFlatpak" target="_blank" class="dl-btn dl-btn-flatpak">
-                    <i class="fas fa-download"></i>
-                    <div>
-                        <span>Herunterladen</span>
-                        <small>StreamHub-3.0.3-x86_64.flatpak · 94 MB</small>
-                    </div>
-                </a>
-            </div>
-
-            <!-- F-Droid bald -->
-            <div class="dl-card dl-card-soon">
-                <div class="dl-card-top">
-                    <div class="dl-platform-icon dl-fdroid">
-                        <i class="fas fa-store"></i>
-                    </div>
-                    <div>
-                        <h3>F-Droid <span class="dl-soon-tag">Bald</span></h3>
-                        <div class="dl-compat">Freier Open-Source App Store</div>
-                    </div>
-                </div>
-                <p>StreamHub wurde für F-Droid eingereicht. Die Prüfung läuft aktuell.</p>
-                <a href="https://gitlab.com/fdroid/rfp/-/work_items/4241" target="_blank" class="dl-btn dl-btn-fdroid">
+                <p data-i18n="dl_web_p">Sofort im Browser nutzen ohne Download — inklusive HLS-Livestreams, Safari/iPad-Optimierung &amp; Wrapped 2026.</p>
+                <a href="https://brawllaunchchannel22.github.io/streamhub/" target="_blank" rel="noopener" class="dl-btn dl-btn-web">
                     <i class="fas fa-external-link-alt"></i>
                     <div>
-                        <span>Status auf GitLab ansehen</span>
-                        <small>RFP #4241 · In Bearbeitung</small>
+                        <span data-i18n="btn_web">Web-App öffnen</span>
+                        <small>brawllaunchchannel22.github.io/streamhub</small>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Linux Snap -->
+            <div class="dl-card reveal-on-scroll">
+                <div class="dl-card-top">
+                    <div class="dl-platform-icon dl-snap"><i class="fas fa-box"></i></div>
+                    <div>
+                        <h3>Linux <span class="dl-format">.snap</span></h3>
+                        <div class="dl-compat">Snapcraft · Sandbox</div>
+                    </div>
+                </div>
+                <p data-i18n="dl_snap_p">Snap-Paket für Distributionen mit Snapd-Integration:</p>
+                <a href="https://github.com/brawllaunchchannel22/streamhub/releases" id="linkSnap" target="_blank" rel="noopener" class="dl-btn dl-btn-snap">
+                    <i class="fas fa-download"></i>
+                    <div>
+                        <span data-i18n="dl_snap_btn">Auf GitHub Releases</span>
+                        <small id="metaSnap">Snap-Paket ansehen</small>
+                    </div>
+                </a>
+            </div>
+
+            <!-- F-Droid -->
+            <div class="dl-card reveal-on-scroll">
+                <div class="dl-card-top">
+                    <div class="dl-platform-icon dl-fdroid"><i class="fas fa-store"></i></div>
+                    <div>
+                        <h3>F-Droid <span class="dl-soon-tag" data-i18n="dl_soon">In Prüfung</span></h3>
+                        <div class="dl-compat">100% FOSS · Keine Google-Blobs</div>
+                    </div>
+                </div>
+                <p data-i18n="dl_fdroid_p">Reproducible FOSS-Setup (ohne dependency-info Block) über F-Droid RFP eingereicht.</p>
+                <a href="https://gitlab.com/fdroid/rfp/-/work_items/4241" target="_blank" rel="noopener" class="dl-btn dl-btn-fdroid">
+                    <i class="fas fa-external-link-alt"></i>
+                    <div>
+                        <span data-i18n="dl_fdroid_btn">Status auf GitLab ansehen</span>
+                        <small>RFP #4241 · versionCode 10 (v3.1.0)</small>
                     </div>
                 </a>
             </div>
@@ -510,8 +652,8 @@
         </div>
 
         <div class="dl-github-link">
-            <a href="https://github.com/brawllaunchchannel22/streamhub/releases" target="_blank">
-                <i class="fab fa-github"></i> Alle Versionen & Release Notes auf GitHub ansehen
+            <a href="https://github.com/brawllaunchchannel22/streamhub/releases" target="_blank" rel="noopener">
+                <i class="fab fa-github"></i> <span data-i18n="dl_all">Alle Versionen, Checksums &amp; Release Notes auf GitHub ansehen</span>
             </a>
         </div>
     </div>
@@ -521,61 +663,270 @@
 <footer class="footer">
     <div class="footer-inner">
         <div class="footer-logo">
-            <i class="fas fa-tv"></i> Stream<strong>Hub</strong>
+            <i class="fas fa-tv"></i> Stream<strong>Hub</strong> <span class="hb-ver-pill">v3.1.0</span>
         </div>
-        <p>Open Source unter MIT Lizenz · Kein Tracking · Keine Werbung</p>
+        <p data-i18n="footer_p">Open Source unter MIT Lizenz · Kein Tracking · Keine Werbung</p>
         <div class="footer-links">
-            <a href="https://brawllaunchchannel22.github.io/streamhub/" target="_blank"><i class="fas fa-globe"></i> Browser Version</a>
-            <a href="https://github.com/brawllaunchchannel22/streamhub" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            <a href="https://brawllaunchchannel22.github.io/streamhub/" target="_blank" rel="noopener"><i class="fas fa-globe"></i> Browser Version</a>
+            <a href="https://github.com/brawllaunchchannel22/streamhub" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
             <a href="features.html">Features</a>
-            <a href="https://github.com/brawllaunchchannel22/streamhub/releases" target="_blank">Releases</a>
-            <a href="https://gitlab.com/fdroid/rfp/-/work_items/4241" target="_blank">F-Droid RFP</a>
+            <a href="https://github.com/brawllaunchchannel22/streamhub/releases" target="_blank" rel="noopener">Releases</a>
+            <a href="https://gitlab.com/fdroid/rfp/-/work_items/4241" target="_blank" rel="noopener">F-Droid RFP</a>
         </div>
     </div>
 </footer>
 
 <script>
-// ── Hamburger Sidebar ──────────────────────────────────
-const sidebar   = document.getElementById('hbSidebar');
-const backdrop  = document.getElementById('hbBackdrop');
-const openBtn   = document.getElementById('navBurger');
-const closeBtn  = document.getElementById('hbClose');
+// ── Accessible Hamburger Drawer ───────────────────────────────────────────────
+const sidebar  = document.getElementById('hbSidebar');
+const backdrop = document.getElementById('hbBackdrop');
+const openBtn  = document.getElementById('navBurger');
+const closeBtn = document.getElementById('hbClose');
 
-function openSidebar()  { sidebar.classList.add('hb-open'); backdrop.classList.add('hb-open'); document.body.style.overflow='hidden'; }
-function closeSidebar() { sidebar.classList.remove('hb-open'); backdrop.classList.remove('hb-open'); document.body.style.overflow=''; }
+function openSidebar() {
+    sidebar.classList.add('hb-open');
+    sidebar.setAttribute('aria-hidden', 'false');
+    backdrop.classList.add('hb-open');
+    openBtn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+}
+function closeSidebar() {
+    if (!sidebar.classList.contains('hb-open')) return;
+    sidebar.classList.remove('hb-open');
+    sidebar.setAttribute('aria-hidden', 'true');
+    backdrop.classList.remove('hb-open');
+    openBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    openBtn.focus();
+}
 
 openBtn.addEventListener('click', openSidebar);
 closeBtn.addEventListener('click', closeSidebar);
 backdrop.addEventListener('click', closeSidebar);
 document.querySelectorAll('.hb-close-on-click').forEach(a => a.addEventListener('click', closeSidebar));
-
-// Close sidebar on Escape
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSidebar(); });
 
-// ── Fetch Latest Release Assets dynamically from GitHub API ──
+// ── Live Theme Swatch Preview ─────────────────────────────────────────────────
+document.querySelectorAll('.theme-orb').forEach(orb => {
+    orb.addEventListener('click', () => {
+        document.querySelectorAll('.theme-orb').forEach(o => o.classList.remove('active'));
+        orb.classList.add('active');
+        const theme = orb.dataset.theme;
+        if (theme === 'default') document.documentElement.removeAttribute('data-site-theme');
+        else document.documentElement.setAttribute('data-site-theme', theme);
+    });
+});
+
+// ── Interactive Wrapped 2026 Mini-Story ───────────────────────────────────────
+const WRAPPED_SLIDES = [
+    {
+        bg: 'linear-gradient(135deg, #312e81 0%, #7e22ce 50%, #db2777 100%)',
+        kicker_de: 'JAHRESRÜCKBLICK 2026', kicker_en: 'YEAR IN REVIEW 2026',
+        title_de: '42 Std. 18 Min gestreamt', title_en: '42 hrs 18 min streamed',
+        sub_de: '68 Sendungen über 9 Sender · 12 Tage Streak', sub_en: '68 shows across 9 channels · 12-day streak'
+    },
+    {
+        bg: 'linear-gradient(135deg, #0c4a6e 0%, #1d4ed8 55%, #6366f1 100%)',
+        kicker_de: 'DEIN TOP-SENDER', kicker_en: 'YOUR TOP CHANNEL',
+        title_de: '🏆 ARTE & ZDF (#1)', title_en: '🏆 ARTE & ZDF (#1)',
+        sub_de: '31 Stunden Dokus & Reportagen im Live- & On-Demand-Mix', sub_en: '31 hours of docs & reports live and on demand'
+    },
+    {
+        bg: 'linear-gradient(135deg, #064e3b 0%, #0d9488 50%, #2563eb 100%)',
+        kicker_de: 'DEINE TOP-THEMEN', kicker_en: 'YOUR TOP TOPICS',
+        title_de: '1. Wissenschaft · 2. Terra X · 3. Tatort', title_en: '1. Science · 2. Terra X · 3. Crime',
+        sub_de: 'Interaktive Themen-Charts & PNG-Poster-Export auf Handy & PC', sub_en: 'Interactive topic charts & PNG poster export on mobile & PC'
+    },
+    {
+        bg: 'linear-gradient(135deg, #581c87 0%, #9333ea 50%, #f59e0b 100%)',
+        kicker_de: 'STREAMER-PERSÖNLICHKEIT', kicker_en: 'YOUR STREAMER PERSONA',
+        title_de: '🏆 Der Mediathek-Champion', title_en: '🏆 The Media Champion',
+        sub_de: 'Beeindruckende Ausdauer — bereit zum Teilen als Story-Poster', sub_en: 'Incredible stamina — ready to share as a story poster'
+    }
+];
+let wIdx = 0;
+let wPaused = false;
+let currentSiteLang = 'de';
+
+function renderWrappedSlide(idx) {
+    wIdx = idx % WRAPPED_SLIDES.length;
+    const s = WRAPPED_SLIDES[wIdx];
+    const stage = document.getElementById('wrappedStage');
+    stage.style.background = s.bg;
+    document.getElementById('wSlideKicker').textContent = currentSiteLang === 'en' ? s.kicker_en : s.kicker_de;
+    document.getElementById('wSlideTitle').textContent  = currentSiteLang === 'en' ? s.title_en  : s.title_de;
+    document.getElementById('wSlideSub').textContent    = currentSiteLang === 'en' ? s.sub_en    : s.sub_de;
+    document.querySelectorAll('.wrapped-seg, .w-tab-btn').forEach(el => {
+        el.classList.toggle('active', Number(el.dataset.slide) === wIdx);
+    });
+}
+document.querySelectorAll('.wrapped-seg, .w-tab-btn').forEach(el => {
+    el.addEventListener('click', () => renderWrappedSlide(Number(el.dataset.slide)));
+});
+document.getElementById('wrappedPauseBtn').addEventListener('click', function() {
+    wPaused = !wPaused;
+    this.innerHTML = wPaused ? '<i class="fas fa-play"></i>' : '<i class="fas fa-pause"></i>';
+    document.getElementById('wrappedEq').classList.toggle('paused', wPaused);
+});
+setInterval(() => { if (!wPaused) renderWrappedSlide(wIdx + 1); }, 4200);
+
+// ── Interactive Player Zoom Preview ───────────────────────────────────────────
+document.querySelectorAll('.z-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.z-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const val = btn.dataset.zoom;
+        const frame = document.getElementById('zoomDemoFrame');
+        const badge = document.getElementById('zoomDemoBadge');
+        if (val === 'fill') {
+            frame.style.transform = 'scale(1.38, 1.18)';
+            badge.textContent = 'Fill / Crop';
+        } else {
+            frame.style.transform = `scale(${val})`;
+            badge.textContent = `${val}×`;
+        }
+    });
+});
+
+// ── Copy Terminal Command Buttons ─────────────────────────────────────────────
+document.querySelectorAll('.dl-copy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const codeEl = document.getElementById(btn.dataset.copy);
+        if (!codeEl || !navigator.clipboard) return;
+        navigator.clipboard.writeText(codeEl.textContent.trim()).then(() => {
+            btn.innerHTML = '<i class="fas fa-check" style="color:#10b981"></i>';
+            setTimeout(() => { btn.innerHTML = '<i class="far fa-copy"></i>'; }, 1600);
+        }).catch(() => {});
+    });
+});
+
+// ── Lightweight DE / EN Website Language Toggle ───────────────────────────────
+const SITE_I18N = {
+    en: {
+        nav_home: 'Home', nav_home_sub: 'Home & App Preview',
+        nav_whatsnew: 'New in v3.1.0', nav_whatsnew_sub: 'Wrapped 2026 · Zoom · 5 Languages',
+        nav_features: 'Features', nav_features_sub: 'All Features with Previews',
+        nav_channels: 'Channels', nav_channels_sub: '25+ Libraries & Free-TV',
+        nav_download: 'Download', nav_webapp: 'Web App', nav_web: 'Web Version', nav_web_sub: 'Watch right in the browser',
+        nav_gh_sub: 'Source Code & Issues', nav_rel_sub: 'All Releases & Changelogs', nav_fdroid_sub: 'Inclusion Request #4241',
+        hb_online: 'Use Online', nav_highlights: 'Highlights',
+        hero_pill: 'NEW IN v3.1.0 · WRAPPED 2026 · 5 LANGUAGES · PLAYER ZOOM',
+        hero_h1: 'All Mediatheken.<br>Live TV &amp; Wrapped.<br><span class="h1-accent">One Place.</span>',
+        hero_p: 'StreamHub brings ARD, ZDF, ARTE, 3sat, SRF, France 24, Rai and 25+ public media libraries & live TV into one fast app — now in v3.1.0 with StreamHub Wrapped 2026, smooth video zoom, HEVC/AV1 support, 5 languages & 9 themes.',
+        btn_dl: 'Download v3.1.0', btn_web: 'Open Web App', btn_src: 'Source Code',
+        meta_notracking: 'No Tracking', meta_noaccount: 'No Account', theme_try: 'Try live theme:',
+        m_home: 'Home', m_later: 'Later', m_docs: 'Docs', m_search: 'Search...',
+        m_w_title: 'Your StreamHub Wrapped 2026 is here', m_w_sub: 'Top channels, watch time, streak & PNG poster export', m_w_cta: 'Preview',
+        m_rec: 'Recommended for you', m_res: '60 results', m_live_cnt: '25+ channels worldwide',
+        stat_ch: 'Channels & Libraries', stat_lang: 'Languages (DE/EN/FR/ES/IT)', stat_themes: 'Themes & Material You', stat_track: 'Tracking / Ads',
+        bento_lbl: 'Release Highlight · v3.1.0', bento_h2: 'StreamHub Wrapped 2026 & Player 2.0',
+        bento_lead: 'Try the new v3.1.0 highlights right here — interactive story cards, smooth video zoom, 5 languages and cloud-free offline features.',
+        w_card_h3: 'Your Streaming Year as a Holographic Story',
+        w_card_p: 'Featuring a 118-BPM synth soundtrack, beat equalizer, top channels, topic rankings, streak stats, streamer persona & instant PNG poster export for phone and PC.',
+        ws_time: 'Watch Time', ws_ch: 'Top Channels', ws_top: 'Top Topics',
+        z_card_h3: 'Smooth Video Zoom & PiP',
+        z_card_p: 'Zoom via button, Ctrl+wheel or 2-finger pinch — even in fullscreen & Android landscape. Plus Picture-in-Picture, miniplayer & playback speed.',
+        i_card_h3: '5 Languages & 9 Themes (incl. Material You)',
+        i_card_p: 'Switch the entire UI instantly between German, English, French, Spanish and Italian — plus Android Material You theming & internal audio recording.',
+        l_card_h3: 'Local Videos (HEVC / AV1), Offline Downloads & Profiles',
+        l_card_p: 'Scan local video folders on PC (with hardware HEVC H.265 & AV1 decoding), download shows offline, separate profiles with Kids Mode, and sync via JSON backup without an account.',
+        why_lbl: 'Why StreamHub?', why_h2: 'Simple. Fast. Open.',
+        f1_h: 'Watch Immediately', f1_p: 'No sign-up, no login, no ads. Launch the app, pick a channel or documentary, and start streaming.',
+        f2_h: 'Everything Aggregated', f2_p: 'ARD, ZDF, ARTE, 3sat, SRF, France 24, Rai and regional broadcasters unified instead of 10 separate tabs.',
+        f3_h: 'Privacy by Design', f3_p: 'No tracking, no analytics, no cloud lock-in. History, watchlists and profiles stay local on your device.',
+        f4_h: 'Cross-Channel Search', f4_p: 'Search tens of thousands of shows at once and filter rapidly by channel, genre, length or date.',
+        f5_h: 'Live TV with EPG', f5_p: 'Watch public & selected international free-TV streams live with current and upcoming program info.',
+        f6_h: 'Open Source (MIT)', f6_p: 'Transparent source code on GitHub. F-Droid ready with zero proprietary blobs or tracker SDKs.',
+        btn_all_feat: 'Explore all 7 features with interactive previews',
+        ch_lbl: 'Supported Channels & Live Streams', ch_h2: '25+ Mediatheken & Free-TV Channels',
+        ch_g1: 'Germany · Public Broadcasting & Free-TV', ch_g2: 'Switzerland · France · Italy · International (New in v3.1.0)',
+        cl_h2: 'What’s new in version 3.1.0?',
+        cl_1: 'StreamHub Wrapped 2026 holo story with 118-BPM synth soundtrack & PNG export (Desktop & Android)',
+        cl_2: 'Video player zoom (1.25×–3.0×, Fill/Crop & fullscreen panning) without disturbing the grid',
+        cl_3: 'Local Linux video playback with hardware HEVC (H.265) & AV1 decoding + byte-range streaming',
+        cl_4: 'International free-TV live streams (SRF, France 24, Rai 1, NHK World, Bloomberg) with EPG',
+        cl_5: 'Complete 5-language UI (DE, EN, FR, ES, IT) incl. settings, profile modals & Wrapped',
+        cl_6: 'Android: Internal audio playback capture (e.g. XRecorder) + faster Safari/iPad buffering',
+        dl_h2: 'Choose your platform', dl_sub: 'Free, Open Source (MIT), no sign-up and zero ads.',
+        dl_rec: 'Recommended', dl_now: 'Download',
+        dl_deb_p: 'Debian package — double-click to install or run in terminal:',
+        dl_app_p: 'No install needed — mark executable & run on any Linux distro:',
+        dl_apk_p: 'Signed release APK with Material You theming, landscape player & internal audio capture:',
+        dl_web_p: 'Stream straight from any browser — including HLS live TV, Safari/iPad optimization & Wrapped 2026.',
+        dl_snap_p: 'Snap package for distros with Snapd support:', dl_snap_btn: 'View on GitHub Releases',
+        dl_soon: 'In Review', dl_fdroid_p: 'Reproducible FOSS setup (without dependency-info block) submitted to F-Droid RFP.',
+        dl_fdroid_btn: 'View status on GitLab', dl_all: 'View all versions, checksums & release notes on GitHub',
+        footer_p: 'Open Source under MIT License · Zero Tracking · Zero Ads'
+    }
+};
+// Capture German defaults automatically
+const DE_DEFAULTS = {};
+document.querySelectorAll('[data-i18n]').forEach(el => { DE_DEFAULTS[el.dataset.i18n] = el.textContent; });
+const DE_HTML_DEFAULTS = {};
+document.querySelectorAll('[data-i18n-html]').forEach(el => { DE_HTML_DEFAULTS[el.dataset.i18nHtml] = el.innerHTML; });
+
+function applySiteLang(lang) {
+    currentSiteLang = lang;
+    document.documentElement.lang = lang;
+    document.getElementById('siteLangCode').textContent = lang.toUpperCase();
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        const val = lang === 'en' ? SITE_I18N.en[key] : DE_DEFAULTS[key];
+        if (val) el.textContent = val;
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.dataset.i18nHtml;
+        const val = lang === 'en' ? SITE_I18N.en[key] : DE_HTML_DEFAULTS[key];
+        if (val) el.innerHTML = val;
+    });
+    renderWrappedSlide(wIdx);
+}
+document.getElementById('siteLangBtn').addEventListener('click', () => {
+    applySiteLang(currentSiteLang === 'de' ? 'en' : 'de');
+});
+
+// ── Dynamic GitHub Releases Lookup (.deb, .AppImage, .apk, .snap) ─────────────
 (async function fetchLatestRelease() {
     try {
-        const res = await fetch('https://api.github.com/repos/brawllaunchchannel22/streamhub/releases/latest');
-        if (!res.ok) return;
-        const data = await res.json();
-        if (!data.assets || !data.assets.length) return;
+        let res = await fetch('https://api.github.com/repos/brawllaunchchannel22/streamhub/releases/latest');
+        let data = res.ok ? await res.json() : null;
+        if (!data || !data.assets) {
+            const listRes = await fetch('https://api.github.com/repos/brawllaunchchannel22/streamhub/releases?per_page=1');
+            const list = listRes.ok ? await listRes.json() : [];
+            data = Array.isArray(list) ? list[0] : null;
+        }
+        if (!data || !data.assets || !data.assets.length) return;
 
-        let debUrl, snapUrl, flatpakUrl, apkUrl;
+        let debUrl, appImageUrl, snapUrl, apkUrl;
+        const fmtSize = (b) => b ? `${(b / (1024 * 1024)).toFixed(1)} MB` : '';
 
         data.assets.forEach(asset => {
             const name = asset.name.toLowerCase();
-            if (name.endsWith('.deb')) debUrl = asset.browser_download_url;
-            else if (name.endsWith('.snap')) snapUrl = asset.browser_download_url;
-            else if (name.endsWith('.flatpak')) flatpakUrl = asset.browser_download_url;
-            else if (name.endsWith('.apk')) apkUrl = asset.browser_download_url;
+            if (name.endsWith('.deb')) {
+                debUrl = asset.browser_download_url;
+                document.getElementById('metaDeb').textContent = `${asset.name} · ${fmtSize(asset.size)}`;
+                document.getElementById('codeDeb').textContent = `sudo dpkg -i ${asset.name}`;
+            } else if (name.endsWith('.appimage')) {
+                appImageUrl = asset.browser_download_url;
+                document.getElementById('metaAppImage').textContent = `${asset.name} · ${fmtSize(asset.size)}`;
+                document.getElementById('codeAppImage').textContent = `chmod +x ${asset.name} && ./${asset.name}`;
+            } else if (name.endsWith('.apk')) {
+                apkUrl = asset.browser_download_url;
+                document.getElementById('metaApk').textContent = `${asset.name} · ${fmtSize(asset.size)}`;
+                document.getElementById('codeApk').textContent = `adb install -r ${asset.name}`;
+            } else if (name.endsWith('.snap')) {
+                snapUrl = asset.browser_download_url;
+                document.getElementById('metaSnap').textContent = `${asset.name} · ${fmtSize(asset.size)}`;
+            }
         });
 
-        if (debUrl) document.getElementById('linkDeb').href = debUrl;
-        if (snapUrl) document.getElementById('linkSnap').href = snapUrl;
-        if (flatpakUrl) document.getElementById('linkFlatpak').href = flatpakUrl;
-        if (apkUrl) document.getElementById('linkApk').href = apkUrl;
+        if (data.tag_name) document.getElementById('dlVerBadge').textContent = data.tag_name;
+        if (debUrl)      document.getElementById('linkDeb').href = debUrl;
+        if (appImageUrl) document.getElementById('linkAppImage').href = appImageUrl;
+        if (apkUrl)      document.getElementById('linkApk').href = apkUrl;
+        if (snapUrl)     document.getElementById('linkSnap').href = snapUrl;
 
-        // Update smart button with dynamic asset URL
         const ua = (navigator.userAgent || '').toLowerCase();
         const plat = (navigator.platform || '').toLowerCase();
         const btn = document.getElementById('smartDlBtn');
@@ -583,12 +934,12 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSidebar
 
         if (/android/.test(ua) && apkUrl) {
             btn.href = apkUrl;
-            btn.innerHTML = '<i class="fab fa-android"></i> APK herunterladen';
-            hint.innerHTML = '<i class="fas fa-info-circle"></i> Android erkannt – direkter APK-Download';
+            btn.innerHTML = `<i class="fab fa-android"></i> APK herunterladen`;
+            hint.innerHTML = `<i class="fas fa-info-circle"></i> Android erkannt – direkter APK-Download (${data.tag_name || 'v3.1.0'})`;
         } else if ((/linux/.test(plat) || (/linux/.test(ua) && !/android/.test(ua))) && debUrl) {
             btn.href = debUrl;
-            btn.innerHTML = '<i class="fab fa-ubuntu"></i> .deb herunterladen';
-            hint.innerHTML = `<i class="fas fa-info-circle"></i> Linux erkannt &ndash; <strong>.deb</strong> f&uuml;r Ubuntu/Mint/Debian. Auch verf&uuml;gbar: ${flatpakUrl ? `<a href="${flatpakUrl}" target="_blank">.flatpak</a>` : ''} &middot; ${snapUrl ? `<a href="${snapUrl}" target="_blank">.snap</a>` : ''}`;
+            btn.innerHTML = `<i class="fab fa-ubuntu"></i> .deb herunterladen`;
+            hint.innerHTML = `<i class="fas fa-info-circle"></i> Linux erkannt – <strong>.deb</strong> für Ubuntu/Mint/Debian.${appImageUrl ? ` Oder universell als <a href="${appImageUrl}" target="_blank" rel="noopener">.AppImage</a>` : ''}`;
         }
     } catch (e) {
         console.warn('Could not fetch latest release:', e);
